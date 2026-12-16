@@ -1009,6 +1009,7 @@
         mode: 'schedule',
         subject: item.subject,
         unit: item.unit,
+        scheduleItems: item.items || [{ subject: item.subject, unit: item.unit }],
         count: qCount
       }, '正在為您準備今日進度試題...');
 
