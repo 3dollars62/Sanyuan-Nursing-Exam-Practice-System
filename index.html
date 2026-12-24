@@ -6,96 +6,197 @@
   <title>台南三元-護理師天崩開局逆轉勝</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-paper: #FAF3EB;
+      --card-paper: #FFFCF7;
+      --note-cream: #F3E9D2;
+      --cocoa-dark: #584236;
+      --cocoa-mid: #6E5546;
+      --cocoa-soft: #967D6C;
+      --line-warm: #E6D8C9;
+      --terra-rose: #B86F5B;
+      --terra-hover: #A25D4A;
+      --sage-olive: #94A267;
+      --sage-soft: #EEF2E2;
+      --slate-mist: #6F8CA3;
+      --slate-soft: #EAF0F5;
+      --apricot-soft: #FBEFE0;
+      --blush-soft: #F8EAE5;
+    }
+
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F4F7FB;
-      color: #1E293B;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#E3D4C5 0.9px, transparent 0.9px);
+      background-size: 20px 20px;
+      color: var(--cocoa-dark);
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', Georgia, serif;
     }
+    .font-num {
+      font-family: 'Quicksand', 'Noto Sans TC', sans-serif;
+    }
+
+    .paper-card {
+      background: rgba(255, 252, 247, 0.96);
+      border: 1.5px solid var(--line-warm);
+      box-shadow: 0 8px 24px -14px rgba(88, 66, 54, 0.2);
+    }
+
+    .cream-note {
+      background-color: #F4EBD7;
+      background-image:
+        radial-gradient(rgba(164, 134, 96, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      border: 1.5px solid #DECFA9;
+      box-shadow: inset 0 0 18px rgba(182, 152, 108, 0.12);
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 96px;
+      height: 22px;
+      background: rgba(214, 222, 189, 0.72);
+      border-left: 1px dashed rgba(110, 85, 70, 0.2);
+      border-right: 1px dashed rgba(110, 85, 70, 0.2);
+      box-shadow: 0 2px 5px rgba(88, 66, 54, 0.08);
+      pointer-events: none;
+    }
+
+    .washi-tape-peach {
+      background: rgba(242, 206, 174, 0.68);
+      transform: translateX(-50%) rotate(1.2deg);
+    }
+
+    .journal-input {
+      background: #FFFDF9;
+      border: 1.5px solid #DFCFC0;
+      color: var(--cocoa-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .journal-input:focus {
+      outline: none;
+      border-color: var(--terra-rose);
+      box-shadow: 0 0 0 3px rgba(184, 111, 91, 0.16);
+    }
+
     .md-table {
       width: 100%;
       border-collapse: collapse;
       margin: 10px 0;
       font-size: 0.9rem;
-      background: #FFFFFF;
-      border-radius: 8px;
+      background: #FFFCF7;
+      border-radius: 10px;
       overflow: hidden;
     }
     .md-table th, .md-table td {
-      border: 1px solid #CBD5E1;
+      border: 1px solid #DFCFC0;
       padding: 8px 10px;
       text-align: left;
     }
     .md-table th {
-      background-color: #F1F5F9;
+      background-color: #F4ECE2;
       font-weight: 700;
-      color: #0F172A;
+      color: var(--cocoa-dark);
     }
+
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
     .ticker-track {
       display: inline-flex;
+      align-items: center;
       white-space: nowrap;
-      animation: marqueeScroll 28s linear infinite;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
     }
     .ticker-track:hover {
       animation-play-state: paused;
     }
+
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-14">
+<body class="min-h-screen flex flex-col pb-12 relative">
+
+  <!-- 極淡有機水彩裝飾背景（不阻擋點擊） -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg class="absolute -top-16 -right-14 w-72 h-72 opacity-25" viewBox="0 0 200 200">
+      <path fill="#C9D8E3" d="M44.7,-64.2C56.8,-56.3,64.8,-42.3,70.2,-27.4C75.7,-12.5,78.6,3.2,74.1,16.8C69.6,30.4,57.7,41.8,44.4,51.2C31.2,60.6,15.6,68,-0.8,69.1C-17.2,70.2,-34.4,65,-47.2,54.8C-60,44.6,-68.4,29.4,-71.6,13.1C-74.8,-3.1,-72.9,-20.5,-64.3,-34.3C-55.8,-48,-40.6,-58.1,-25.4,-64.9C-10.3,-71.7,4.9,-75.2,19.4,-73.3C33.9,-71.4,32.6,-72.1,44.7,-64.2Z" transform="translate(100 100)" />
+    </svg>
+    <svg class="absolute top-1/3 -left-20 w-64 h-64 opacity-25" viewBox="0 0 200 200">
+      <path fill="#DCE3C2" d="M37.5,-54.8C49.6,-46.4,61,-36.4,67.1,-23.5C73.3,-10.6,74.2,5.2,69.3,19.2C64.4,33.2,53.7,45.3,40.8,54.1C27.9,62.9,14,68.4,-0.8,69.5C-15.6,70.6,-31.2,67.3,-43.4,58.3C-55.7,49.3,-64.6,34.6,-68.8,18.8C-73,3,-72.5,-13.9,-65.3,-27.9C-58.1,-41.8,-44.1,-52.7,-30.1,-60.3C-16.1,-67.8,-2,-72,11.6,-69.9C25.2,-67.8,25.5,-63.2,37.5,-54.8Z" transform="translate(100 100)" />
+    </svg>
+    <svg class="absolute bottom-14 right-4 w-56 h-56 opacity-25" viewBox="0 0 200 200">
+      <path fill="#F1CFAF" d="M40.3,-56.7C52.6,-49.6,63.3,-38.8,68.8,-25.6C74.2,-12.4,74.3,3.3,69.4,17.2C64.5,31.1,54.5,43.2,42,51.6C29.5,60,14.8,64.8,-0.5,65.5C-15.8,66.2,-31.5,62.8,-44.3,54.4C-57.1,46,-66.9,32.7,-70.7,17.8C-74.5,2.9,-72.3,-13.5,-64.6,-26.9C-56.9,-40.3,-43.8,-50.6,-30.2,-57.2C-16.6,-63.8,-2.5,-66.7,11.3,-64.8C25.1,-62.9,28,-63.9,40.3,-56.7Z" transform="translate(100 100)" />
+    </svg>
+  </div>
 
   <!-- 全域載入遮罩 -->
-  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center">
-    <div class="bg-white rounded-2xl px-7 py-6 shadow-2xl flex flex-col items-center gap-3 max-w-xs mx-4">
-      <div class="w-10 h-10 border-4 border-rose-500 border-t-transparent rounded-full animate-spin"></div>
-      <p id="loadingText" class="text-slate-700 font-bold text-sm text-center">資料同步中，請稍候...</p>
+  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-[#584236]/25 backdrop-blur-sm hidden items-center justify-center">
+    <div class="paper-card rounded-3xl px-7 py-6 flex flex-col items-center gap-3 max-w-xs mx-4">
+      <div class="w-9 h-9 border-[3px] border-[#B86F5B] border-t-transparent rounded-full animate-spin"></div>
+      <p id="loadingText" class="text-[#584236] font-medium text-sm text-center tracking-wide">資料同步中，請稍候...</p>
     </div>
   </div>
 
   <!-- 圖片放大檢視 Lightbox -->
-  <div id="imgLightbox" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 cursor-zoom-out">
-    <img id="lightboxImg" src="" alt="放大圖片" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
+  <div id="imgLightbox" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 bg-[#2E221C]/85 hidden items-center justify-center p-4 cursor-zoom-out">
+    <img id="lightboxImg" src="" alt="放大圖片" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain" />
   </div>
 
   <!-- 登入公告彈窗 -->
-  <div id="popupModal" class="fixed inset-0 z-40 bg-slate-900/50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-t-8 border-rose-500">
-      <div class="flex items-center gap-2 text-rose-600 font-black text-lg mb-3">
-        <span>📢</span><span>台南三元最新公告</span>
+  <div id="popupModal" class="fixed inset-0 z-40 bg-[#584236]/35 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative paper-card rounded-3xl max-w-md w-full p-6 sm:p-7">
+      <div class="washi-tape"></div>
+      <div class="flex items-center gap-2 text-[#584236] font-serif-tc font-bold text-lg mb-3 mt-1">
+        <span class="w-6 h-6 inline-flex items-center justify-center shrink-0" data-doodle="sparkles"></span>
+        <span>台南三元最新公告</span>
       </div>
-      <div id="popupContent" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line mb-6"></div>
-      <button onclick="document.getElementById('popupModal').classList.add('hidden')" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold transition">
-        我知道了，開始衝刺！
+      <div id="popupContent" class="text-[#6E5546] text-sm leading-relaxed whitespace-pre-line mb-6"></div>
+      <button onclick="document.getElementById('popupModal').classList.add('hidden')" class="w-full py-3 rounded-2xl bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm tracking-wide transition">
+        收到了，開始今天的小練習
       </button>
     </div>
   </div>
 
   <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3">
+  <header class="sticky top-0 z-30 bg-[#FAF3EB]/90 backdrop-blur-md border-b border-[#E6D8C9] px-4 py-2.5">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-orange-400 text-white font-black flex items-center justify-center shrink-0 shadow-sm">
-          三元
+        <!-- 手繪圓形印章三元 Logo -->
+        <div class="relative w-10 h-10 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 48 48" class="absolute inset-0 w-full h-full">
+            <path d="M24 4 C36 3, 45 12, 44 24 C45 36, 35 45, 24 44 C12 45, 3 36, 4 24 C3 12, 13 3, 24 4 Z"
+                  fill="#FFFCF7" stroke="#6E5546" stroke-width="2" stroke-linecap="round" />
+            <circle cx="38" cy="10" r="2.2" fill="#E6B8A2" />
+            <path d="M9 36 Q12 31 15 35" fill="none" stroke="#94A267" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="relative font-serif-tc font-bold text-[11px] text-[#584236] tracking-tighter">三元</span>
         </div>
         <div class="truncate">
-          <h1 id="headerAppTitle" class="font-black text-slate-800 text-base sm:text-lg truncate">台南三元-護理師天崩開局逆轉勝</h1>
-          <p class="text-[11px] text-slate-500 hidden sm:block">自主刷題 × 智慧錯題本 × 弱點精準突破</p>
+          <h1 id="headerAppTitle" class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg tracking-wide truncate">台南三元-護理師天崩開局逆轉勝</h1>
+          <p class="text-[11px] text-[#967D6C] hidden sm:flex items-center gap-1.5">
+            <span>自主刷題</span><span>·</span><span>智慧錯題本</span><span>·</span><span>溫柔陪你穩穩上榜</span>
+          </p>
         </div>
       </div>
 
       <div id="headerUserArea" class="flex items-center gap-2 shrink-0">
-        <button onclick="showView('tutorLoginView')" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium">
+        <button onclick="showView('tutorLoginView')" class="text-xs px-3 py-1.5 rounded-full border border-[#D9C7B5] bg-[#FFFCF7] text-[#6E5546] hover:bg-[#F3E9DE] font-medium transition">
           班導師後台
         </button>
       </div>
@@ -103,69 +204,82 @@
   </header>
 
   <!-- 主內容容器 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
+  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-6">
 
-    <!-- ==================== 1. 登入與體驗申請首頁（清爽單欄版） ==================== -->
-    <section id="loginView" class="space-y-6 py-2 sm:py-6">
-      <div id="posterBanner" class="hidden max-w-3xl mx-auto glass-card rounded-3xl overflow-hidden bg-white">
+    <!-- ==================== 1. 登入與體驗申請首頁（溫柔手帳單欄版） ==================== -->
+    <section id="loginView" class="space-y-7 py-2 sm:py-6">
+      <div id="posterBanner" class="hidden max-w-3xl mx-auto paper-card rounded-3xl overflow-hidden">
         <div id="posterTrack" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"></div>
       </div>
 
-      <div class="max-w-lg mx-auto glass-card rounded-3xl p-6 sm:p-8">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold mb-3">
-          <span>🔥 台南三元專屬刷題系統</span>
+      <div class="relative max-w-md mx-auto paper-card rounded-[26px] p-6 sm:p-8">
+        <!-- 紙膠帶與可愛手繪小熊角落插畫 -->
+        <div class="washi-tape washi-tape-peach"></div>
+        <div class="absolute -top-6 right-5 w-12 h-12 pointer-events-none select-none" data-doodle="bear" title="加油小熊"></div>
+        <div class="absolute -bottom-3 -left-3 w-11 h-11 opacity-80 pointer-events-none select-none" data-doodle="flower"></div>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBEFE0] border border-[#EED3B3] text-[#8C5E2E] text-[11px] font-medium mb-3">
+          <span class="w-3.5 h-3.5 inline-flex" data-doodle="blueStars"></span>
+          <span>台南三元 · 護理國考伴讀小站</span>
         </div>
-        <h2 class="text-2xl font-black text-slate-800 mb-1">學員登入</h2>
-        <p class="text-sm text-slate-500 mb-6">請輸入您的學號（體驗同學請填手機號碼）與身分證末 4 碼</p>
+
+        <h2 class="font-serif-tc text-2xl font-bold text-[#584236] tracking-wide mb-1">學員登入</h2>
+        <div class="w-20 h-3 mb-2" data-doodle="squiggle"></div>
+        <p class="text-xs sm:text-sm text-[#8C7465] mb-6 leading-relaxed">輸入您的學號（體驗同學請填手機號碼）與身分證末 4 碼，慢慢來，每天進步一點點。</p>
 
         <form onsubmit="handleStudentLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">學號 / 體驗手機號碼</label>
+            <label class="block text-xs font-medium text-[#6E5546] mb-1.5">學號 ／ 體驗手機號碼</label>
             <input id="loginSid" type="text" required placeholder="例如：11602001 或 0912345678"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-base" />
+              class="journal-input w-full px-4 py-3 rounded-2xl text-sm sm:text-base font-num" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">身分證末 4 碼</label>
+            <label class="block text-xs font-medium text-[#6E5546] mb-1.5">身分證末 4 碼</label>
             <input id="loginLast4" type="password" maxlength="4" required placeholder="請輸入 4 碼驗證碼"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-base tracking-widest" />
+              class="journal-input w-full px-4 py-3 rounded-2xl text-sm sm:text-base font-num tracking-[0.25em]" />
           </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-black text-base shadow-md transition">
-            立即登入開始刷題 🚀
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm sm:text-base tracking-wide shadow-sm transition flex items-center justify-center gap-2">
+            <span>登入並翻開今日進度</span>
+            <span class="w-4 h-4 inline-flex" data-doodle="tinySparkleLight"></span>
           </button>
         </form>
 
-        <div id="trialEntryBox" class="hidden mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="text-xs text-slate-600">
-            <span class="font-bold text-emerald-600">還不是三元學員？</span> 立即開通 3 日免費題庫體驗！
+        <div id="trialEntryBox" class="hidden mt-6 pt-5 border-t border-dashed border-[#DFCFC0] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-[#8C7465]">
+            <span class="font-bold text-[#6E7C43]">還不是三元學員？</span> 可開通 3 日免費試閱
           </div>
-          <button onclick="openTrialModal()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs border border-emerald-200 shrink-0">
-            ✨ 申請 3 日免費體驗
+          <button onclick="openTrialModal()" class="px-4 py-2 rounded-full bg-[#EEF2E2] text-[#5E693A] hover:bg-[#E3EAD0] font-medium text-xs border border-[#D2D9B8] shrink-0 transition">
+            申請 3 日免費體驗
           </button>
         </div>
       </div>
     </section>
 
     <!-- 3日體驗自助開通彈窗 -->
-    <div id="trialModal" class="fixed inset-0 z-40 bg-slate-900/50 hidden items-center justify-center p-4">
-      <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="font-black text-lg text-slate-800">✨ 申請 3 日免費刷題體驗</h3>
-          <button onclick="document.getElementById('trialModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+    <div id="trialModal" class="fixed inset-0 z-40 bg-[#584236]/35 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="relative paper-card rounded-3xl max-w-md w-full p-6">
+        <div class="washi-tape"></div>
+        <div class="flex items-center justify-between mb-4 mt-1">
+          <h3 class="font-serif-tc font-bold text-lg text-[#584236] flex items-center gap-2">
+            <span class="w-5 h-5 inline-flex" data-doodle="balloon"></span>
+            申請 3 日免費刷題體驗
+          </h3>
+          <button onclick="document.getElementById('trialModal').classList.add('hidden')" class="text-[#967D6C] hover:text-[#584236] text-lg">✕</button>
         </div>
         <form onsubmit="handleTrialRegister(event)" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">手機號碼（作為登入帳號）</label>
-            <input id="trialPhone" type="tel" maxlength="10" required placeholder="0912345678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">手機號碼（作為登入帳號）</label>
+            <input id="trialPhone" type="tel" maxlength="10" required placeholder="0912345678" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm font-num" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">真實姓名</label>
-            <input id="trialName" type="text" required placeholder="請輸入姓名" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">真實姓名</label>
+            <input id="trialName" type="text" required placeholder="請輸入姓名" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">身分證末 4 碼（作為登入密碼）</label>
-            <input id="trialLast4" type="text" maxlength="4" required placeholder="例如：1234" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">身分證末 4 碼（作為登入密碼）</label>
+            <input id="trialLast4" type="text" maxlength="4" required placeholder="例如：1234" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm font-num" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow">
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#859557] hover:bg-[#738249] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
             立即開通並進入系統
           </button>
         </form>
@@ -174,191 +288,215 @@
 
     <!-- ==================== 2. 學生學習儀表板 ==================== -->
     <section id="studentDashView" class="hidden space-y-5">
-      <!-- 學員戰力概況卡 -->
-      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <!-- 學員戰力概況卡（雜誌扉頁極簡風） -->
+      <div class="relative paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
+        <div class="w-9 h-9 hidden sm:flex absolute top-3 right-16 opacity-60 pointer-events-none" data-doodle="blueStars"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-dashed border-[#E6D8C9]">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span id="stuNameDisplay" class="text-xl font-black text-slate-800">同學</span>
-              <span id="stuBatchBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600"></span>
-              <span id="stuLightBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700"></span>
+              <span id="stuNameDisplay" class="font-serif-tc text-xl font-bold text-[#584236] tracking-wide">同學</span>
+              <span id="stuBatchBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EAF0F5] text-[#4A657A] border border-[#CEDBE6]"></span>
+              <span id="stuLightBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F3E9DE] text-[#6E5546]"></span>
             </div>
-            <p id="stuExpireDisplay" class="text-xs text-slate-400 mt-1"></p>
+            <p id="stuExpireDisplay" class="text-[11px] text-[#967D6C] mt-1 font-num"></p>
           </div>
-          <button onclick="logoutStudent()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">
+          <button onclick="logoutStudent()" class="text-xs px-3 py-1.5 rounded-full bg-[#F4ECE2] hover:bg-[#EADFD2] text-[#6E5546] font-medium transition">
             登出帳號
           </button>
         </div>
 
-        <!-- 學生端同步燈號暖心提醒橫幅 -->
-        <div id="stuLightBanner" class="hidden rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2.5"></div>
+        <!-- 學生端同步燈號和紙膠帶鼓勵條 -->
+        <div id="stuLightBanner" class="hidden rounded-2xl border border-l-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5"></div>
 
-        <!-- 4 大數據指標 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-slate-50 rounded-2xl p-3.5 text-center">
-            <div class="text-xs text-slate-500 font-medium">累積刷題數</div>
-            <div id="kpiTotalAnswered" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        <!-- 4 大數據指標（無糖果色盒，細線分隔） -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#ECE0D4] pt-1">
+          <div class="py-2.5 sm:py-1 px-2 text-center">
+            <div class="text-[11px] text-[#967D6C] font-medium flex items-center justify-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6E5546]"></span>累積刷題數
+            </div>
+            <div id="kpiTotalAnswered" class="font-num text-2xl sm:text-3xl font-bold text-[#584236] mt-0.5">0</div>
           </div>
-          <div class="bg-emerald-50/70 rounded-2xl p-3.5 text-center">
-            <div class="text-xs text-emerald-700 font-medium">累計平均正確率</div>
-            <div id="kpiAccuracy" class="text-2xl font-black text-emerald-600 mt-1">0%</div>
+          <div class="py-2.5 sm:py-1 px-2 text-center">
+            <div class="text-[11px] text-[#6E7C43] font-medium flex items-center justify-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#94A267]"></span>累計正確率
+            </div>
+            <div id="kpiAccuracy" class="font-num text-2xl sm:text-3xl font-bold text-[#6E7C43] mt-0.5">0%</div>
           </div>
-          <div id="kpiScheduleCard" class="bg-sky-50/70 rounded-2xl p-3.5 text-center">
-            <div class="text-xs text-sky-700 font-medium">讀書進度完成率</div>
-            <div id="kpiCompletion" class="text-2xl font-black text-sky-600 mt-1">0%</div>
+          <div id="kpiScheduleCard" class="py-2.5 sm:py-1 px-2 text-center">
+            <div class="text-[11px] text-[#4A657A] font-medium flex items-center justify-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6F8CA3]"></span>進度完成率
+            </div>
+            <div id="kpiCompletion" class="font-num text-2xl sm:text-3xl font-bold text-[#4A657A] mt-0.5">0%</div>
           </div>
-          <div class="bg-rose-50/70 rounded-2xl p-3.5 text-center">
-            <div class="text-xs text-rose-700 font-medium">待複習錯題本</div>
-            <div id="kpiWrongCount" class="text-2xl font-black text-rose-600 mt-1">0</div>
+          <div class="py-2.5 sm:py-1 px-2 text-center">
+            <div class="text-[11px] text-[#A25D4A] font-medium flex items-center justify-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C4796B]"></span>待複習錯題
+            </div>
+            <div id="kpiWrongCount" class="font-num text-2xl sm:text-3xl font-bold text-[#B86F5B] mt-0.5">0</div>
           </div>
         </div>
       </div>
 
-      <!-- 功能分頁按鈕 -->
-      <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
-        <button id="tabBtnSchedule" onclick="switchStudentTab('schedule')" class="stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-rose-500 text-white shadow-xs">
-          📅 每日讀書進度
+      <!-- 雜誌風底線式功能分頁 -->
+      <div class="flex gap-1.5 sm:gap-2 overflow-x-auto hide-scrollbar border-b border-[#E3D5C6] px-1">
+        <button id="tabBtnSchedule" onclick="switchStudentTab('schedule')" class="stu-tab-btn px-3.5 py-2.5 text-sm font-medium shrink-0 inline-flex items-center gap-1.5 border-b-2 transition">
+          <span class="w-4 h-4 inline-flex" data-doodle="tabCal"></span><span>每日讀書進度</span>
         </button>
-        <button id="tabBtnFree" onclick="switchStudentTab('free')" class="stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-white text-slate-600 border border-slate-200">
-          🎯 自由刷題／模擬考
+        <button id="tabBtnFree" onclick="switchStudentTab('free')" class="stu-tab-btn px-3.5 py-2.5 text-sm font-medium shrink-0 inline-flex items-center gap-1.5 border-b-2 transition">
+          <span class="w-4 h-4 inline-flex" data-doodle="tabFree"></span><span>自由刷題／模擬考</span>
         </button>
-        <button id="tabBtnWrong" onclick="switchStudentTab('wrong')" class="stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-white text-slate-600 border border-slate-200">
-          📕 個人錯題本
+        <button id="tabBtnWrong" onclick="switchStudentTab('wrong')" class="stu-tab-btn px-3.5 py-2.5 text-sm font-medium shrink-0 inline-flex items-center gap-1.5 border-b-2 transition">
+          <span class="w-4 h-4 inline-flex" data-doodle="tabBook"></span><span>個人錯題本</span>
         </button>
-        <button id="tabBtnAi" onclick="switchStudentTab('ai')" class="stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-white text-slate-600 border border-slate-200">
-          📈 學習戰力分析
+        <button id="tabBtnAi" onclick="switchStudentTab('ai')" class="stu-tab-btn px-3.5 py-2.5 text-sm font-medium shrink-0 inline-flex items-center gap-1.5 border-b-2 transition">
+          <span class="w-4 h-4 inline-flex" data-doodle="tabStats"></span><span>學習戰力分析</span>
         </button>
       </div>
 
       <!-- Tab A: 每日讀書進度（單週下拉選單版） -->
-      <div id="stuTabSchedule" class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div id="stuTabSchedule" class="paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-black text-slate-800 text-lg">📅 專屬讀書計畫進度表</h3>
-            <p class="text-xs text-slate-500">依班別排程逐日解鎖，完成當日進度自動累計完成率</p>
+            <h3 class="font-serif-tc font-bold text-[#584236] text-lg flex items-center gap-2">
+              <span class="w-5 h-5 inline-flex" data-doodle="tabCal"></span>專屬讀書計畫進度表
+            </h3>
+            <p class="text-xs text-[#967D6C] mt-0.5">依班別排程逐日解鎖，完成當日練習自動累積完成率</p>
           </div>
           <!-- 單週切換器 -->
           <div id="scheduleWeekControls" class="hidden flex items-center gap-1.5">
             <button id="schedulePrevWeekBtn" type="button" onclick="changeScheduleWeekBy(-1)"
-              class="w-8 h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed font-black text-slate-600 flex items-center justify-center transition">
+              class="w-8 h-8 rounded-full border border-[#DFCFC0] bg-[#FFFDF9] hover:bg-[#F3E9DE] disabled:opacity-35 disabled:cursor-not-allowed text-[#6E5546] flex items-center justify-center transition">
               ‹
             </button>
             <select id="scheduleWeekSelect" onchange="selectScheduleWeek(this.value)"
-              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
+              class="journal-input px-3 py-1.5 rounded-full text-xs font-medium font-num">
             </select>
             <button id="scheduleNextWeekBtn" type="button" onclick="changeScheduleWeekBy(1)"
-              class="w-8 h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed font-black text-slate-600 flex items-center justify-center transition">
+              class="w-8 h-8 rounded-full border border-[#DFCFC0] bg-[#FFFDF9] hover:bg-[#F3E9DE] disabled:opacity-35 disabled:cursor-not-allowed text-[#6E5546] flex items-center justify-center transition">
               ›
             </button>
-            <span id="scheduleWeekProgressBadge" class="hidden sm:inline-flex text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-50 text-sky-700 ml-1"></span>
+            <span id="scheduleWeekProgressBadge" class="hidden sm:inline-flex text-[11px] font-medium font-num px-2.5 py-1 rounded-full bg-[#EAF0F5] text-[#4A657A] ml-1"></span>
           </div>
         </div>
-        <div id="schedulePrevHint" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs text-amber-800 flex flex-wrap items-center justify-between gap-2"></div>
+        <div id="schedulePrevHint" class="hidden rounded-2xl bg-[#FBEFE0] border border-[#EED3B3] px-3.5 py-2 text-xs text-[#8C5E2E] flex flex-wrap items-center justify-between gap-2"></div>
         <div id="scheduleListContainer" class="space-y-2.5"></div>
       </div>
 
       <!-- Tab B: 自由刷題與 50 題模擬考 -->
-      <div id="stuTabFree" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+      <div id="stuTabFree" class="hidden paper-card rounded-[26px] p-5 sm:p-6 space-y-5">
         <div>
-          <h3 class="font-black text-slate-800 text-lg mb-1">🎯 選擇練習科目</h3>
-          <p class="text-xs text-slate-500">合併單元（如肌肉＋骨骼、概論＋皮膚＋特殊感覺）系統會自動平均分配各區題數</p>
+          <h3 class="font-serif-tc font-bold text-[#584236] text-lg flex items-center gap-2">
+            <span class="w-5 h-5 inline-flex" data-doodle="tabFree"></span>選擇練習科目
+          </h3>
+          <p class="text-xs text-[#967D6C] mt-0.5">合併單元（如肌肉＋骨骼、概論＋皮膚＋特殊感覺）系統會自動平均分配各區題數</p>
         </div>
 
         <div id="freeSubjectGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
-        <div id="freeConfigBox" class="hidden pt-4 border-t border-slate-200 space-y-4">
+        <div id="freeConfigBox" class="hidden pt-4 border-t border-dashed border-[#DFCFC0] space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-bold text-slate-800 text-sm">
-              已選科目：<span id="selectedSubjLabel" class="text-rose-600 font-black"></span>
+            <h4 class="font-medium text-[#584236] text-sm">
+              已選科目：<span id="selectedSubjLabel" class="font-serif-tc font-bold text-[#B86F5B]"></span>
             </h4>
             <div class="flex gap-2">
-              <button type="button" onclick="toggleAllUnits(true)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">全選單元</button>
-              <button type="button" onclick="toggleAllUnits(false)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">清空</button>
+              <button type="button" onclick="toggleAllUnits(true)" class="text-xs px-3 py-1 rounded-full bg-[#F4ECE2] hover:bg-[#EADFD2] text-[#6E5546] transition">全選單元</button>
+              <button type="button" onclick="toggleAllUnits(false)" class="text-xs px-3 py-1 rounded-full bg-[#F4ECE2] hover:bg-[#EADFD2] text-[#6E5546] transition">清空</button>
             </div>
           </div>
 
           <div id="unitCheckboxList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto p-1"></div>
 
           <div class="grid sm:grid-cols-2 gap-3 pt-2">
-            <div class="bg-slate-50 p-3.5 rounded-2xl flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">練習題數：</span>
-              <select id="freeCountSelect" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+            <div class="bg-[#F6EFE6] border border-[#E6D8C9] p-3.5 rounded-2xl flex items-center justify-between">
+              <span class="text-xs font-medium text-[#6E5546]">練習題數：</span>
+              <select id="freeCountSelect" class="journal-input px-3 py-1.5 rounded-xl text-xs font-medium">
                 <option value="10">10 題（快速練手感）</option>
                 <option value="20">20 題（單章精熟）</option>
                 <option value="30">30 題（進階強化）</option>
                 <option value="50">50 題（考前特訓）</option>
               </select>
             </div>
-            <label class="bg-rose-50/70 p-3.5 rounded-2xl flex items-center gap-2.5 cursor-pointer">
-              <input id="freeOnlyWrongChk" type="checkbox" class="w-4 h-4 accent-rose-500" />
-              <span class="text-xs font-bold text-rose-700">僅從所選範圍抽取「我的錯題」</span>
+            <label class="bg-[#F8EAE5] border border-[#EBCBC4] p-3.5 rounded-2xl flex items-center gap-2.5 cursor-pointer">
+              <input id="freeOnlyWrongChk" type="checkbox" class="w-4 h-4 accent-[#B86F5B]" />
+              <span class="text-xs font-medium text-[#8D4B40]">僅從所選範圍抽取「我的錯題」</span>
             </label>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3 pt-2">
-            <button onclick="startFreeQuiz('free')" class="py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow transition">
-              ✏️ 開始自主練習（即時看詳解）
+            <button onclick="startFreeQuiz('free')" class="py-3.5 rounded-2xl bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
+              開始自主練習（即時看詳解）
             </button>
-            <button onclick="startFreeQuiz('mock')" class="py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-sm shadow transition">
-              ⏱️ 50題正式模擬考（限時交卷）
+            <button onclick="startFreeQuiz('mock')" class="py-3.5 rounded-2xl bg-[#584236] hover:bg-[#47342A] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
+              50 題模擬測驗（限時交卷）
             </button>
           </div>
         </div>
       </div>
 
       <!-- Tab C: 個人錯題本 -->
-      <div id="stuTabWrong" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div id="stuTabWrong" class="hidden paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-black text-slate-800 text-lg">📕 個人專屬錯題本</h3>
-            <p class="text-xs text-slate-500">凡做錯過的題目自動收錄於此；重練答對後系統會自動將該題移出錯題本！</p>
+            <h3 class="font-serif-tc font-bold text-[#584236] text-lg flex items-center gap-2">
+              <span class="w-5 h-5 inline-flex" data-doodle="hearts"></span>個人專屬錯題本
+            </h3>
+            <p class="text-xs text-[#967D6C] mt-0.5">曾答錯的題目會自動收錄；重練答對後即刻移出，溫柔把洞補起來</p>
           </div>
-          <button onclick="startAllWrongQuiz()" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow">
-            🔥 跨科錯題一鍵特訓（最多 20 題）
+          <button onclick="startAllWrongQuiz()" class="px-5 py-3 rounded-2xl bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
+            跨科錯題一鍵重練（最多 20 題）
           </button>
         </div>
-        <div id="wrongSummaryBox" class="bg-slate-50 rounded-2xl p-4 text-sm text-slate-600"></div>
+        <div id="wrongSummaryBox" class="cream-note rounded-2xl p-4 text-sm text-[#6E5546] leading-relaxed"></div>
       </div>
 
       <!-- Tab D: 學習戰力分析（1~10 週趨勢 + AI 教練 + 科目切換雙欄格） -->
       <div id="stuTabAi" class="hidden space-y-4">
-        <!-- 1. 第 1～10 週學習趨勢（固定高度橫向圖） -->
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <!-- 1. 第 1～10 週學習趨勢（手繪柔色 SVG 橫向圖） -->
+        <div class="paper-card rounded-[26px] p-5 sm:p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-black text-slate-800 text-base sm:text-lg">📈 第 1～10 週學習趨勢</h3>
-              <div class="flex items-center gap-3 text-[11px] text-slate-500 mt-0.5">
-                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block rounded"></span>正確率 (%)</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-200 inline-block rounded-sm"></span>刷題數</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full border-2 border-amber-400 bg-white inline-block"></span>未滿 10 題暖身中</span>
+              <h3 class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg flex items-center gap-2">
+                <span class="w-5 h-5 inline-flex" data-doodle="tabStats"></span>第 1～10 週學習趨勢
+              </h3>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#967D6C] mt-1">
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-[#B86F5B] inline-block rounded"></span>正確率 (%)</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-[#C5D5E0] inline-block rounded-sm"></span>刷題數</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full border-2 border-[#D99D62] bg-[#FFF8EE] inline-block"></span>未滿 10 題暖身中</span>
               </div>
             </div>
-            <span id="weeklyTrendBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
+            <span id="weeklyTrendBadge" class="text-xs font-medium font-num px-3 py-1 rounded-full bg-[#F3E9DE] text-[#6E5546]"></span>
           </div>
 
           <div id="weeklyTrendSvgWrap" class="w-full overflow-x-auto hide-scrollbar"></div>
-          <div id="weeklyTooltipBar" class="rounded-xl bg-slate-50 px-3.5 py-2 text-xs text-slate-600"></div>
+          <div id="weeklyTooltipBar" class="rounded-2xl bg-[#F5EDE3] border border-[#E7D8C9] px-3.5 py-2.5 text-xs text-[#6E5546]"></div>
         </div>
 
-        <!-- 2. Gemini AI 弱點診斷教練（極簡 4 行） -->
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+        <!-- 2. Gemini AI 弱點診斷教練（奶油紋理便利貼） -->
+        <div class="relative paper-card rounded-[26px] p-5 sm:p-6 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-black text-slate-800 text-base sm:text-lg">🤖 AI 弱點診斷教練</h3>
-              <p id="aiQuotaLabel" class="text-xs text-slate-500 mt-0.5">根據您的單元作答數據，自動生成個人化讀書處方箋</p>
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 shrink-0 mt-0.5" data-doodle="bear"></div>
+              <div>
+                <h3 class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg">AI 弱點伴讀教練</h3>
+                <p id="aiQuotaLabel" class="text-xs text-[#967D6C] mt-0.5">根據您的單元作答數據，自動生成個人化讀書處方箋</p>
+              </div>
             </div>
-            <button onclick="triggerAiDiagnosis()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-black text-xs sm:text-sm shadow">
-              ✨ 產生最新弱點分析
+            <button onclick="triggerAiDiagnosis()" class="px-4 py-2.5 rounded-full bg-[#6E5546] hover:bg-[#584236] text-[#FFFCF7] font-medium text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+              <span class="w-4 h-4 inline-flex" data-doodle="sparkles"></span>
+              <span>產生最新弱點分析</span>
             </button>
           </div>
-          <div id="aiReportBox" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
+          <div id="aiReportBox" class="hidden relative cream-note rounded-2xl p-4 sm:p-5 text-sm text-[#584236] leading-loose whitespace-pre-line"></div>
         </div>
 
         <!-- 3. 各科戰力與單元分布（A：科目按鈕切換＋雙欄緊湊格） -->
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+        <div class="paper-card rounded-[26px] p-5 sm:p-6 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-black text-slate-800 text-base sm:text-lg">🎯 各科戰力與單元分布</h3>
-            <span class="text-[11px] text-slate-400">未滿 3 題顯示為暖身中，滿 3 題優先排序弱點章節</span>
+            <h3 class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg flex items-center gap-2">
+              <span class="w-5 h-5 inline-flex" data-doodle="flower"></span>各科戰力與單元分布
+            </h3>
+            <span class="text-[11px] text-[#967D6C]">未滿 3 題標為暖身中，滿 3 題優先列出待補強章節</span>
           </div>
           <div id="statsSubjectTabs" class="flex flex-wrap gap-2"></div>
           <div id="unitStatsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -368,170 +506,177 @@
 
     <!-- ==================== 3. 作答測驗畫面（自動隱藏頁尾跑馬燈） ==================== -->
     <section id="quizView" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 sticky top-16 z-20">
+      <div class="paper-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 sticky top-[62px] z-20">
         <div class="flex items-center gap-2">
-          <span id="quizModeBadge" class="text-xs font-black px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700">自主練習</span>
-          <span id="quizProgressLabel" class="text-sm font-black text-slate-800">第 1 / 10 題</span>
+          <span id="quizModeBadge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F8EAE5] text-[#8D4B40] border border-[#EBCBC4]">自主練習</span>
+          <span id="quizProgressLabel" class="text-sm font-num font-bold text-[#584236]">第 1 / 10 題</span>
         </div>
         <div class="flex items-center gap-2">
-          <span id="mockTimerBadge" class="hidden text-xs font-black px-3 py-1 rounded-lg bg-amber-100 text-amber-800">⏱️ 60:00</span>
-          <button onclick="toggleQuestionNav()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">
+          <span id="mockTimerBadge" class="hidden text-xs font-num font-bold px-3 py-1 rounded-full bg-[#FBEFE0] text-[#8C5E2E] border border-[#EED3B3]">60:00</span>
+          <button onclick="toggleQuestionNav()" class="text-xs px-3 py-1.5 rounded-full bg-[#F3E9DE] hover:bg-[#E7DACB] font-medium text-[#6E5546] transition">
             題號卡
           </button>
-          <button onclick="confirmExitQuiz()" class="text-xs px-3 py-1.5 rounded-lg text-slate-400 hover:text-rose-500 font-bold">
+          <button onclick="confirmExitQuiz()" class="text-xs px-2.5 py-1.5 rounded-full text-[#967D6C] hover:text-[#B86F5B] font-medium transition">
             離開
           </button>
         </div>
       </div>
 
-      <div id="questionNavDrawer" class="hidden glass-card rounded-2xl p-4">
-        <div class="text-xs font-bold text-slate-500 mb-2">點擊題號快速跳題：</div>
+      <div id="questionNavDrawer" class="hidden paper-card rounded-2xl p-4">
+        <div class="text-xs text-[#967D6C] mb-2">點擊題號快速跳題：</div>
         <div id="questionNavGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
       </div>
 
-      <div id="questionCard" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
-        <div id="groupContextBox" class="hidden bg-sky-50 border-l-4 border-sky-500 rounded-r-2xl p-4 space-y-2">
-          <div class="text-xs font-black text-sky-700">📌 題組共同情境參考</div>
-          <div id="groupContextBody" class="text-sm text-slate-700 leading-relaxed"></div>
+      <div id="questionCard" class="paper-card rounded-[26px] p-5 sm:p-7 space-y-5">
+        <div id="groupContextBox" class="hidden bg-[#EAF0F5]/80 border-l-4 border-[#6F8CA3] rounded-r-2xl p-4 space-y-2">
+          <div class="text-xs font-bold text-[#4A657A]">題組共同情境參考</div>
+          <div id="groupContextBody" class="text-sm text-[#4A3B32] leading-relaxed"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="qUnitTag" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600"></span>
-          <span id="qMultiAnsTag" class="hidden text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700"></span>
+          <span id="qUnitTag" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F3E9DE] text-[#6E5546]"></span>
+          <span id="qMultiAnsTag" class="hidden text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#FBEFE0] text-[#8C5E2E] border border-[#EED3B3]"></span>
         </div>
 
-        <div id="qStemContainer" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed space-y-2"></div>
+        <div id="qStemContainer" class="text-base sm:text-[17px] font-medium text-[#3E3028] leading-relaxed space-y-2"></div>
         <div id="qOptionsContainer" class="space-y-3 pt-1"></div>
 
-        <div id="qExplanationBox" class="hidden pt-4 border-t border-slate-200 space-y-3">
-          <div id="qAnswerBanner" class="px-4 py-3 rounded-2xl font-black text-sm"></div>
-          <div class="bg-slate-50 rounded-2xl p-4 space-y-2">
-            <div class="text-xs font-black text-slate-500">💡 試題解析</div>
-            <div id="qExplanationContent" class="text-sm text-slate-700 leading-relaxed"></div>
+        <div id="qExplanationBox" class="hidden pt-4 border-t border-dashed border-[#DFCFC0] space-y-3">
+          <div id="qAnswerBanner" class="px-4 py-3 rounded-2xl font-bold text-sm"></div>
+          <div class="cream-note rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-[#6E5546] flex items-center gap-1.5">
+              <span class="w-4 h-4 inline-flex" data-doodle="sparkles"></span>試題解析
+            </div>
+            <div id="qExplanationContent" class="text-sm text-[#4A3B32] leading-relaxed"></div>
           </div>
           <div class="flex justify-end">
-            <button onclick="openErrataModal()" class="text-xs text-slate-400 hover:text-rose-500 underline">
-              🚩 對此題題目或詳解有疑問？點此回報勘誤
+            <button onclick="openErrataModal()" class="text-xs text-[#967D6C] hover:text-[#B86F5B] underline">
+              對此題題目或詳解有疑問？回報勘誤
             </button>
           </div>
         </div>
       </div>
 
       <div class="flex items-center justify-between gap-3 pt-1">
-        <button id="prevQBtn" onclick="navigateQuestion(-1)" class="px-5 py-3 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-sm disabled:opacity-40">
+        <button id="prevQBtn" onclick="navigateQuestion(-1)" class="px-5 py-3 rounded-2xl bg-[#FFFCF7] border border-[#DFCFC0] text-[#6E5546] font-medium text-sm disabled:opacity-40 transition">
           ← 上一題
         </button>
-        <button id="nextQBtn" onclick="navigateQuestion(1)" class="flex-1 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-sm shadow">
+        <button id="nextQBtn" onclick="navigateQuestion(1)" class="flex-1 py-3.5 rounded-2xl bg-[#584236] hover:bg-[#47342A] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
           下一題 →
         </button>
-        <button id="submitQuizBtn" onclick="submitCurrentQuiz()" class="hidden flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-sm shadow-lg">
-          ✅ 完成交卷並儲存紀錄
+        <button id="submitQuizBtn" onclick="submitCurrentQuiz()" class="hidden flex-1 py-3.5 rounded-2xl bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
+          完成交卷並儲存紀錄
         </button>
       </div>
     </section>
 
     <!-- ==================== 4. 測驗成績總結畫面 ==================== -->
     <section id="resultView" class="hidden space-y-5">
-      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
-        <div class="text-4xl">🎉</div>
-        <h2 class="text-2xl font-black text-slate-800">練習完成！紀錄已同步雲端</h2>
-        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
-          <div class="bg-slate-50 rounded-2xl p-3">
-            <div class="text-xs text-slate-500">本次得分</div>
-            <div id="resScore" class="text-2xl font-black text-rose-600 mt-1">0 分</div>
+      <div class="relative paper-card rounded-[26px] p-6 sm:p-8 text-center space-y-4">
+        <div class="washi-tape"></div>
+        <div class="w-12 h-12 mx-auto mt-1" data-doodle="balloon"></div>
+        <h2 class="font-serif-tc text-2xl font-bold text-[#584236] tracking-wide">辛苦了，紀錄已同步雲端</h2>
+        <div class="w-20 h-3 mx-auto" data-doodle="squiggle"></div>
+        <div class="grid grid-cols-3 divide-x divide-[#E6D8C9] max-w-md mx-auto pt-2">
+          <div class="px-2 py-1">
+            <div class="text-xs text-[#967D6C]">本次得分</div>
+            <div id="resScore" class="font-num text-2xl font-bold text-[#B86F5B] mt-1">0 分</div>
           </div>
-          <div class="bg-emerald-50 rounded-2xl p-3">
-            <div class="text-xs text-emerald-700">答對題數</div>
-            <div id="resCorrectRatio" class="text-2xl font-black text-emerald-600 mt-1">0/0</div>
+          <div class="px-2 py-1">
+            <div class="text-xs text-[#6E7C43]">答對題數</div>
+            <div id="resCorrectRatio" class="font-num text-2xl font-bold text-[#6E7C43] mt-1">0/0</div>
           </div>
-          <div class="bg-sky-50 rounded-2xl p-3">
-            <div class="text-xs text-sky-700">總作答耗時</div>
-            <div id="resTimeSpent" class="text-2xl font-black text-sky-600 mt-1">0秒</div>
+          <div class="px-2 py-1">
+            <div class="text-xs text-[#4A657A]">作答耗時</div>
+            <div id="resTimeSpent" class="font-num text-2xl font-bold text-[#4A657A] mt-1">0秒</div>
           </div>
         </div>
         <div class="pt-4">
-          <button onclick="returnToStudentDashboard()" class="px-8 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow">
+          <button onclick="returnToStudentDashboard()" class="px-8 py-3.5 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
             返回我的學習儀表板
           </button>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <h3 class="font-black text-slate-800 text-lg">📋 本次作答逐題檢討</h3>
+      <div class="paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
+        <h3 class="font-serif-tc font-bold text-[#584236] text-lg flex items-center gap-2">
+          <span class="w-5 h-5 inline-flex" data-doodle="tabBook"></span>本次作答逐題檢討
+        </h3>
         <div id="resultReviewList" class="space-y-4"></div>
       </div>
     </section>
 
     <!-- ==================== 5. 班導師與行政後台 ==================== -->
-    <section id="tutorLoginView" class="hidden max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-8 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xl font-black text-slate-800">🛡️ 班導師與行政後台登入</h2>
-        <button onclick="showView('loginView')" class="text-xs text-slate-400 hover:text-slate-600 font-bold">返回首頁</button>
+    <section id="tutorLoginView" class="hidden relative max-w-md mx-auto paper-card rounded-[26px] p-6 sm:p-8 space-y-4 mt-4">
+      <div class="washi-tape"></div>
+      <div class="flex items-center justify-between pt-1">
+        <h2 class="font-serif-tc text-xl font-bold text-[#584236]">班導師與行政後台</h2>
+        <button onclick="showView('loginView')" class="text-xs text-[#967D6C] hover:text-[#584236]">返回首頁</button>
       </div>
       <form onsubmit="handleTutorLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">管理員帳號</label>
-          <input id="tutorUser" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
+          <label class="block text-xs font-medium text-[#6E5546] mb-1">管理員帳號</label>
+          <input id="tutorUser" type="text" required class="journal-input w-full px-4 py-3 rounded-2xl text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">管理員密碼</label>
-          <input id="tutorPass" type="password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
+          <label class="block text-xs font-medium text-[#6E5546] mb-1">管理員密碼</label>
+          <input id="tutorPass" type="password" required class="journal-input w-full px-4 py-3 rounded-2xl text-sm" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-sm">
+        <button type="submit" class="w-full py-3 rounded-2xl bg-[#584236] hover:bg-[#47342A] text-[#FFFCF7] font-bold text-sm transition">
           登入管理後台
         </button>
       </form>
     </section>
 
     <section id="tutorDashView" class="hidden space-y-5">
-      <div class="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="paper-card rounded-[26px] p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-black text-slate-800">🛡️ 台南三元班導師關懷與教研後台</h2>
-          <p class="text-xs text-slate-500">即時掌握各梯次學員刷題燈號、批次匯入名單與查看高錯率魔王題</p>
+          <h2 class="font-serif-tc text-xl font-bold text-[#584236]">台南三元 · 班導師關懷與教研後台</h2>
+          <p class="text-xs text-[#967D6C] mt-0.5">即時掌握各梯次學員刷題燈號、批次匯入名單與查看高錯率魔王題</p>
         </div>
         <div class="flex gap-2">
-          <button onclick="loadTutorDashboard()" class="text-xs px-3.5 py-2 rounded-xl bg-sky-50 text-sky-700 font-bold">🔄 重新整理</button>
-          <button onclick="showView('loginView')" class="text-xs px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold">登出後台</button>
+          <button onclick="loadTutorDashboard()" class="text-xs px-3.5 py-2 rounded-full bg-[#EAF0F5] text-[#4A657A] border border-[#CEDBE6] font-medium hover:bg-[#DCE7EF]">重新整理</button>
+          <button onclick="showView('loginView')" class="text-xs px-3.5 py-2 rounded-full bg-[#F3E9DE] text-[#6E5546] font-medium hover:bg-[#E7DACB]">登出後台</button>
         </div>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <button onclick="filterTutorStudents('🔴')" class="glass-card rounded-2xl p-4 text-left hover:ring-2 ring-rose-400 transition">
-          <div class="text-xs font-bold text-rose-600">🔴 待提醒（久未上線）</div>
-          <div id="tutorCountRed" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        <button onclick="filterTutorStudents('🔴')" class="paper-card rounded-2xl p-4 text-left hover:border-[#C4796B] transition">
+          <div class="text-xs font-medium text-[#8D4B40] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#C4796B]"></span>待提醒（久未上線）</div>
+          <div id="tutorCountRed" class="font-num text-2xl font-bold text-[#584236] mt-1">0</div>
         </button>
-        <button onclick="filterTutorStudents('🟡')" class="glass-card rounded-2xl p-4 text-left hover:ring-2 ring-amber-400 transition">
-          <div class="text-xs font-bold text-amber-600">🟡 待關懷（正確率偏低）</div>
-          <div id="tutorCountYellow" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        <button onclick="filterTutorStudents('🟡')" class="paper-card rounded-2xl p-4 text-left hover:border-[#DFAA73] transition">
+          <div class="text-xs font-medium text-[#8C5E2E] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#DFAA73]"></span>待關懷（正確率偏低）</div>
+          <div id="tutorCountYellow" class="font-num text-2xl font-bold text-[#584236] mt-1">0</div>
         </button>
-        <button onclick="filterTutorStudents('🟢')" class="glass-card rounded-2xl p-4 text-left hover:ring-2 ring-emerald-400 transition">
-          <div class="text-xs font-bold text-emerald-600">🟢 好棒棒（進度超前）</div>
-          <div id="tutorCountGreen" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        <button onclick="filterTutorStudents('🟢')" class="paper-card rounded-2xl p-4 text-left hover:border-[#94A267] transition">
+          <div class="text-xs font-medium text-[#5E693A] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#94A267]"></span>好棒棒（進度超前）</div>
+          <div id="tutorCountGreen" class="font-num text-2xl font-bold text-[#584236] mt-1">0</div>
         </button>
-        <button onclick="filterTutorStudents('ALL')" class="glass-card rounded-2xl p-4 text-left hover:ring-2 ring-slate-400 transition">
-          <div class="text-xs font-bold text-slate-600">👥 全部啟用學員</div>
-          <div id="tutorCountAll" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        <button onclick="filterTutorStudents('ALL')" class="paper-card rounded-2xl p-4 text-left hover:border-[#6E5546] transition">
+          <div class="text-xs font-medium text-[#6E5546] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#6F8CA3]"></span>全部啟用學員</div>
+          <div id="tutorCountAll" class="font-num text-2xl font-bold text-[#584236] mt-1">0</div>
         </button>
       </div>
 
-      <div class="flex gap-2 overflow-x-auto hide-scrollbar">
-        <button onclick="switchTutorTab('students')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-slate-800 text-white">👥 學員關懷名單</button>
-        <button onclick="switchTutorTab('import')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200">➕ 批次匯入學生</button>
-        <button onclick="switchTutorTab('errata')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200">🚩 學生勘誤回報</button>
-        <button onclick="switchTutorTab('analytics')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200">📊 高錯率魔王題 Top 15</button>
+      <div class="flex gap-2 overflow-x-auto hide-scrollbar border-b border-[#E3D5C6] pb-1">
+        <button id="tutorBtnStudents" onclick="switchTutorTab('students')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#584236] text-[#FFFCF7]">學員關懷名單</button>
+        <button id="tutorBtnImport" onclick="switchTutorTab('import')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">批次匯入學生</button>
+        <button id="tutorBtnErrata" onclick="switchTutorTab('errata')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">學生勘誤回報</button>
+        <button id="tutorBtnAnalytics" onclick="switchTutorTab('analytics')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">高錯率魔王題 Top 15</button>
       </div>
 
-      <div id="tutorTabStudents" class="glass-card rounded-3xl p-5 space-y-4">
+      <div id="tutorTabStudents" class="paper-card rounded-[26px] p-5 space-y-4">
         <div class="flex flex-wrap gap-2.5">
-          <select id="tutorBatchFilter" onchange="renderTutorStudentTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <select id="tutorBatchFilter" onchange="renderTutorStudentTable()" class="journal-input px-3.5 py-2 rounded-full text-xs font-medium">
             <option value="ALL">全部梯次班別</option>
           </select>
-          <input id="tutorSearchInput" oninput="renderTutorStudentTable()" type="text" placeholder="搜尋姓名或學號..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs flex-1 min-w-[160px]" />
+          <input id="tutorSearchInput" oninput="renderTutorStudentTable()" type="text" placeholder="搜尋姓名或學號..." class="journal-input px-3.5 py-2 rounded-full text-xs flex-1 min-w-[160px]" />
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
+              <tr class="border-b border-[#E6D8C9] text-[#967D6C]">
                 <th class="py-2.5 px-2">燈號</th>
                 <th class="py-2.5 px-2">學號 / 姓名</th>
                 <th class="py-2.5 px-2">梯次</th>
@@ -542,35 +687,35 @@
                 <th class="py-2.5 px-2">操作</th>
               </tr>
             </thead>
-            <tbody id="tutorStudentTbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="tutorStudentTbody" class="divide-y divide-[#F0E6DA]"></tbody>
           </table>
         </div>
       </div>
 
-      <div id="tutorTabImport" class="hidden glass-card rounded-3xl p-6 space-y-4">
-        <h3 class="font-black text-slate-800 text-base">➕ 批次新增／匯入學員帳號</h3>
+      <div id="tutorTabImport" class="hidden paper-card rounded-[26px] p-6 space-y-4">
+        <h3 class="font-serif-tc font-bold text-[#584236] text-base">批次新增／匯入學員帳號</h3>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">選擇所屬梯次代碼</label>
-            <select id="importBatchSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">選擇所屬梯次代碼</label>
+            <select id="importBatchSelect" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm"></select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">貼上學生資料（每行一位，格式：學號,姓名,身分證末4碼，可直接從 Excel 複製三欄貼上）</label>
-          <textarea id="importRawTextarea" rows="7" placeholder="11602001,王小明,1234&#10;11602002,陳小華,0567" class="w-full p-3.5 rounded-2xl border border-slate-300 text-sm font-mono"></textarea>
+          <label class="block text-xs font-medium text-[#6E5546] mb-1">貼上學生資料（每行一位，格式：學號,姓名,身分證末4碼，可直接從 Excel 複製三欄貼上）</label>
+          <textarea id="importRawTextarea" rows="7" placeholder="11602001,王小明,1234&#10;11602002,陳小華,0567" class="journal-input w-full p-3.5 rounded-2xl text-sm font-mono"></textarea>
         </div>
-        <button onclick="submitBatchImport()" class="px-6 py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow">
+        <button onclick="submitBatchImport()" class="px-6 py-3 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm shadow-sm">
           確認匯入名單
         </button>
       </div>
 
-      <div id="tutorTabErrata" class="hidden glass-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-black text-slate-800 text-base">🚩 學生回報題目勘誤紀錄（最新 50 筆）</h3>
+      <div id="tutorTabErrata" class="hidden paper-card rounded-[26px] p-5 space-y-3">
+        <h3 class="font-serif-tc font-bold text-[#584236] text-base">學生回報題目勘誤紀錄（最新 50 筆）</h3>
         <div id="tutorErrataList" class="space-y-2.5"></div>
       </div>
 
-      <div id="tutorTabAnalytics" class="hidden glass-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-black text-slate-800 text-base">📊 全班高錯誤率魔王題 Top 15（每日凌晨 4 點自動彙整）</h3>
+      <div id="tutorTabAnalytics" class="hidden paper-card rounded-[26px] p-5 space-y-3">
+        <h3 class="font-serif-tc font-bold text-[#584236] text-base">全班高錯誤率魔王題 Top 15（每日凌晨 4 點自動彙整）</h3>
         <div id="tutorAnalyticsList" class="space-y-2.5"></div>
       </div>
     </section>
@@ -578,15 +723,15 @@
   </main>
 
   <!-- 勘誤回報彈窗 -->
-  <div id="errataModal" class="fixed inset-0 z-40 bg-slate-900/50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+  <div id="errataModal" class="fixed inset-0 z-40 bg-[#584236]/35 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="paper-card rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-black text-lg text-slate-800">🚩 題目勘誤回報</h3>
-        <button onclick="document.getElementById('errataModal').classList.add('hidden')" class="text-slate-400 font-bold">✕</button>
+        <h3 class="font-serif-tc font-bold text-lg text-[#584236]">題目勘誤回報</h3>
+        <button onclick="document.getElementById('errataModal').classList.add('hidden')" class="text-[#967D6C]">✕</button>
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">問題類型</label>
-        <select id="errataTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+        <label class="block text-xs font-medium text-[#6E5546] mb-1">問題類型</label>
+        <select id="errataTypeSelect" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm">
           <option value="答案疑義">答案疑義（覺得正解有誤）</option>
           <option value="題幹／選項錯字">題幹或選項有錯字／缺漏</option>
           <option value="圖片顯示異常">圖片無法顯示或模糊</option>
@@ -594,24 +739,24 @@
         </select>
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">補充說明</label>
-        <textarea id="errataCommentInput" rows="3" placeholder="請簡述您的疑問，教研老師會盡快核對..." class="w-full p-3 rounded-xl border border-slate-300 text-sm"></textarea>
+        <label class="block text-xs font-medium text-[#6E5546] mb-1">補充說明</label>
+        <textarea id="errataCommentInput" rows="3" placeholder="請簡述您的疑問，教研老師會盡快核對..." class="journal-input w-full p-3 rounded-2xl text-sm"></textarea>
       </div>
-      <button onclick="submitErrataReport()" class="w-full py-3 rounded-xl bg-rose-500 text-white font-bold text-sm">送出回報</button>
+      <button onclick="submitErrataReport()" class="w-full py-3 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm">送出回報</button>
     </div>
   </div>
 
   <!-- 班導師關懷編輯彈窗 -->
-  <div id="careModal" class="fixed inset-0 z-40 bg-slate-900/50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+  <div id="careModal" class="fixed inset-0 z-40 bg-[#584236]/35 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="paper-card rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="careModalTitle" class="font-black text-lg text-slate-800">更新學員關懷紀錄</h3>
-        <button onclick="document.getElementById('careModal').classList.add('hidden')" class="text-slate-400 font-bold">✕</button>
+        <h3 id="careModalTitle" class="font-serif-tc font-bold text-lg text-[#584236]">更新學員關懷紀錄</h3>
+        <button onclick="document.getElementById('careModal').classList.add('hidden')" class="text-[#967D6C]">✕</button>
       </div>
       <input type="hidden" id="careTargetSid" />
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">導師手動鎖定燈號（留白則依系統自動判定）</label>
-        <select id="careLightSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+        <label class="block text-xs font-medium text-[#6E5546] mb-1">導師手動鎖定燈號（留白則依系統自動判定）</label>
+        <select id="careLightSelect" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm">
           <option value="">（不鎖定，交由系統自動判定）</option>
           <option value="🔴 待提醒">🔴 待提醒</option>
           <option value="🟡 待關懷">🟡 待關懷</option>
@@ -620,22 +765,57 @@
         </select>
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">電訪 / LINE 關懷紀錄備註</label>
-        <textarea id="careNoteInput" rows="4" placeholder="例如：12/16 已電訪關心，同學表示這週學校期中考，下週一恢復刷題。" class="w-full p-3 rounded-xl border border-slate-300 text-sm"></textarea>
+        <label class="block text-xs font-medium text-[#6E5546] mb-1">電訪 / LINE 關懷紀錄備註</label>
+        <textarea id="careNoteInput" rows="4" placeholder="例如：12/16 已電訪關心，同學表示這週學校期中考，下週一恢復刷題。" class="journal-input w-full p-3 rounded-2xl text-sm"></textarea>
       </div>
-      <button onclick="saveStudentCare()" class="w-full py-3 rounded-xl bg-slate-800 text-white font-bold text-sm">儲存關懷紀錄</button>
+      <button onclick="saveStudentCare()" class="w-full py-3 rounded-full bg-[#584236] hover:bg-[#47342A] text-[#FFFCF7] font-bold text-sm">儲存關懷紀錄</button>
     </div>
   </div>
 
-  <!-- 頁尾捷報跑馬燈（進入刷題畫面時自動隱藏） -->
-  <footer id="footerTickerBar" class="fixed bottom-0 inset-x-0 z-30 h-10 flex items-center overflow-hidden shadow-lg bg-rose-500 text-white">
-    <div id="footerTickerTrack" class="ticker-track px-4 items-center gap-12">
-      <span class="text-xs font-bold">🎉 歡迎使用台南三元護理師自主刷題系統！</span>
+  <!-- 頁尾文青紙膠帶跑馬燈（自動統一柔和配色、可關閉、刷題自動隱藏） -->
+  <footer id="footerTickerBar" class="fixed bottom-0 inset-x-0 z-30 h-9 flex items-center bg-[#F4EAE0]/95 backdrop-blur-md border-t border-[#E1D1C0] text-[#6E5546]">
+    <div class="shrink-0 pl-3 pr-2.5 flex items-center gap-1 border-r border-[#DECDBB] h-5">
+      <span class="w-3.5 h-3.5 inline-flex" data-doodle="sparkles"></span>
+      <span class="font-serif-tc text-[11px] font-semibold tracking-wider text-[#584236]">三元小語</span>
     </div>
+    <div class="flex-1 overflow-hidden">
+      <div id="footerTickerTrack" class="ticker-track px-4">
+        <span class="text-xs tracking-wide">歡迎來到台南三元護理師自主刷題小站，慢慢來，每天進步一點點</span>
+      </div>
+    </div>
+    <button type="button" onclick="dismissTicker()" title="暫時收合公告列"
+      class="shrink-0 px-2.5 h-full text-[#967D6C] hover:text-[#584236] text-xs transition">
+      ✕
+    </button>
   </footer>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxmmBHKr_FBnktPgHdneHX_GCWMyoWJPmDDLrekdn_RkHiEMI4jdhr7tdTPg9fAxyt-/exec';
+
+    // 手繪風內嵌 SVG 小圖示庫（取自暖奶茶・可可線條・柔彩點綴）
+    const DOODLES = {
+      bear: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M12 24 C8 14, 18 9, 24 17 C29 14, 37 14, 41 17 C47 9, 57 14, 52 24 C57 32, 56 49, 44 54 C35 57, 29 57, 20 54 C8 49, 7 32, 12 24 Z" fill="#7D5A44" stroke="#584236" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="39" rx="10" ry="7.5" fill="#FBF3E8"/><circle cx="23" cy="32" r="2.2" fill="#2E1F18"/><circle cx="41" cy="32" r="2.2" fill="#2E1F18"/><ellipse cx="32" cy="36.5" rx="3" ry="2" fill="#3E2A20"/><path d="M29 40.5 Q32 43.2 35 40.5" fill="none" stroke="#3E2A20" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="18" cy="38" rx="3.8" ry="2.2" fill="#E6A993" opacity="0.65"/><ellipse cx="46" cy="38" rx="3.8" ry="2.2" fill="#E6A993" opacity="0.65"/></svg>`,
+      flower: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 58 Q30 40 33 27" fill="none" stroke="#6E5546" stroke-width="1.8" stroke-linecap="round"/><path d="M32 47 Q20 44 17 34 Q27 36 32 44" fill="#DCE3C2" stroke="#6E5546" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 22 C23 11, 31 7, 32 15 C33 7, 42 11, 41 22 C41 29, 25 30, 24 22 Z" fill="#F6EAE2" stroke="#6E5546" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+      sparkles: `<svg viewBox="0 0 40 40" class="w-full h-full"><path d="M16 6 Q17 16 26 17 Q17 18 16 28 Q15 18 6 17 Q15 16 16 6 Z" fill="#F5E3B3" stroke="#6E5546" stroke-width="1.8" stroke-linejoin="round"/><path d="M30 22 Q30.7 26.5 35 27 Q30.7 27.5 30 32 Q29.3 27.5 25 27 Q29.3 26.5 30 22 Z" fill="#F8EBD0" stroke="#6E5546" stroke-width="1.5" stroke-linejoin="round"/><circle cx="29" cy="10" r="1.8" fill="#DFAA73"/></svg>`,
+      tinySparkleLight: `<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2 Q13 10 21 12 Q13 14 12 22 Q11 14 3 12 Q11 10 12 2 Z" fill="#FFF8EE"/></svg>`,
+      blueStars: `<svg viewBox="0 0 40 40" class="w-full h-full"><path d="M13 10 L14.5 16 L21 17 L14.5 18.5 L13 25 L11.5 18.5 L5 17 L11.5 16 Z" fill="#9BB6CA"/><path d="M29 19 L30 23 L34 24 L30 25 L29 29 L28 25 L24 24 L28 23 Z" fill="#BACEDB"/><circle cx="27" cy="10" r="2" fill="#9BB6CA"/></svg>`,
+      heartBubble: `<svg viewBox="0 0 44 44" class="w-full h-full"><path d="M22 6 C33 6, 40 13, 40 21 C40 29, 33 35, 22 35 C19 35, 16 34.5, 13.5 33.5 L8 38 L10 30.5 C6.5 28, 4 24.8, 4 21 C4 13, 11 6, 22 6 Z" fill="#FFFCF7" stroke="#6E5546" stroke-width="2" stroke-linejoin="round"/><path d="M22 27.5 C22 27.5 14 23 14 18.3 C14 15.8 16 14 18.2 14 C20 14 21.3 15.1 22 16.4 C22.7 15.1 24 14 25.8 14 C28 14 30 15.8 30 18.3 C30 23 22 27.5 22 27.5 Z" fill="#E8A996" stroke="#6E5546" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+      balloon: `<svg viewBox="0 0 48 56" class="w-full h-full"><path d="M24 38 C24 44, 29 45, 24 52" fill="none" stroke="#6E5546" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="24" cy="21" rx="14" ry="15.5" fill="#D5DCAD" stroke="#6E5546" stroke-width="2"/><path d="M21 36 L24 39 L27 36" fill="#D5DCAD" stroke="#6E5546" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 14 Q19 9 23 10" fill="none" stroke="#F8FAE9" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      hearts: `<svg viewBox="0 0 48 40" class="w-full h-full"><path d="M18 32 C18 32 6 24 6 15.5 C6 11.2 9.5 8 13.5 8 C16.3 8 18 9.8 18 11.5 C18 9.8 19.7 8 22.5 8 C26.5 8 30 11.2 30 15.5 C30 24 18 32 18 32 Z" fill="#F2C8AA" stroke="#6E5546" stroke-width="1.9" stroke-linejoin="round" transform="rotate(-10 18 20)"/><path d="M35 30 C35 30 28 25.2 28 20.4 C28 17.8 30 16 32.3 16 C33.9 16 35 17 35 18.2 C35 17 36.1 16 37.7 16 C40 16 42 17.8 42 20.4 C42 25.2 35 30 35 30 Z" fill="#F6D5BF" stroke="#6E5546" stroke-width="1.7" stroke-linejoin="round" transform="rotate(14 35 23)"/></svg>`,
+      squiggle: `<svg viewBox="0 0 120 18" class="w-full h-full"><path d="M4 11 C14 2, 24 16, 34 9 C44 2, 54 16, 64 9 C74 2, 84 16, 94 9 C104 2, 111 13, 116 9" fill="none" stroke="#C58B76" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+      tabCal: `<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><rect x="3.5" y="5" width="17" height="15" rx="3.5" fill="#FAF0E4" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5 H20.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.2 V6.5 M16 3.2 V6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="14" r="1.2" fill="#B86F5B"/><circle cx="12.5" cy="14" r="1.2" fill="#94A267"/></svg>`,
+      tabFree: `<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 3.5 L14.4 9 L20.5 9.6 L15.9 13.6 L17.3 19.6 L12 16.5 L6.7 19.6 L8.1 13.6 L3.5 9.6 L9.6 9 Z" fill="#FBEFE0" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+      tabBook: `<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 4.5 H17.5 C18.9 4.5 20 5.6 20 7 V19.5 H7 C5.6 19.5 4.5 18.4 4.5 17 V5.5 C4.5 4.9 4.7 4.5 5 4.5 Z" fill="#F8EAE5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.5 17 C4.5 15.8 5.6 15 7 15 H20" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9 H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      tabStats: `<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 18.5 V6 M4 18.5 H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 14.5 L10.5 10.5 L14 13 L18.5 7.5" stroke="#B86F5B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="7.5" r="1.8" fill="#F5E3B3" stroke="currentColor" stroke-width="1.2"/></svg>`,
+      lockSmall: `<svg viewBox="0 0 20 20" fill="none" class="w-3.5 h-3.5 inline-block"><rect x="4" y="9" width="12" height="8" rx="2" fill="#EFE4D7" stroke="#967D6C" stroke-width="1.5"/><path d="M7 9 V6.5 A3 3 0 0 1 13 6.5 V9" stroke="#967D6C" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    };
+
+    function hydrateDoodles() {
+      document.querySelectorAll('[data-doodle]').forEach(el => {
+        const key = el.getAttribute('data-doodle');
+        if (DOODLES[key]) el.innerHTML = DOODLES[key];
+      });
+    }
 
     let appManifest = null;
     let currentStudent = null;
@@ -646,10 +826,20 @@
     let currentQuiz = null;
     let tutorData = null;
     let tutorLightFilter = 'ALL';
+    let tickerDismissed = false;
 
     window.addEventListener('DOMContentLoaded', async () => {
+      hydrateDoodles();
       await loadManifest();
     });
+
+    function dismissTicker() {
+      tickerDismissed = true;
+      const bar = document.getElementById('footerTickerBar');
+      if (bar) bar.classList.add('hidden');
+      document.body.classList.remove('pb-12');
+      document.body.classList.add('pb-6');
+    }
 
     async function callApi(action, payload = {}, loadingMsg = '') {
       if (loadingMsg) showLoading(loadingMsg);
@@ -698,10 +888,10 @@
       document.getElementById(viewId).classList.remove('hidden');
 
       const tickerBar = document.getElementById('footerTickerBar');
-      const isQuiz = viewId === 'quizView';
-      if (tickerBar) tickerBar.classList.toggle('hidden', isQuiz);
-      document.body.classList.toggle('pb-14', !isQuiz);
-      document.body.classList.toggle('pb-6', isQuiz);
+      const hideFooter = (viewId === 'quizView') || tickerDismissed;
+      if (tickerBar) tickerBar.classList.toggle('hidden', hideFooter);
+      document.body.classList.toggle('pb-12', !hideFooter);
+      document.body.classList.toggle('pb-6', hideFooter);
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -725,7 +915,7 @@
         const banner = document.getElementById('posterBanner');
         const track = document.getElementById('posterTrack');
         track.innerHTML = appManifest.posters.map(id => `
-          <div class="w-full shrink-0 snap-center flex justify-center bg-white p-2 sm:p-3">
+          <div class="w-full shrink-0 snap-center flex justify-center bg-[#FFFCF7] p-2 sm:p-3">
             <img src="https://lh3.googleusercontent.com/d/${id}"
                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${id}&sz=w1600'"
                  class="max-h-72 sm:max-h-96 w-auto max-w-full rounded-2xl object-contain" alt="台南三元活動與榜單海報" />
@@ -741,22 +931,28 @@
       renderFooterTickers(appManifest.footerTickers || []);
     }
 
+    // 統一洗淨表格裡的高飽和跳色底色與亮字，收斂成溫柔可可奶茶跑馬燈
     function renderFooterTickers(tickers) {
       if (!tickers || tickers.length === 0) return;
-      const bar = document.getElementById('footerTickerBar');
       const track = document.getElementById('footerTickerTrack');
-      bar.style.backgroundColor = tickers[0].bgColor || '#FF6B6B';
+      const sepDot = `<span class="inline-flex items-center mx-7 text-[#C58B76]" aria-hidden="true"><svg viewBox="0 0 16 16" class="w-3 h-3"><path d="M8 1 Q8.8 7 15 8 Q8.8 9 8 15 Q7.2 9 1 8 Q7.2 7 8 1 Z" fill="#E8CFA8" stroke="#9C7A64" stroke-width="1"/></svg></span>`;
 
       const buildItemHtml = (t) => {
         const segHtml = (t.segments || []).map(seg => {
-          const styleStr = `font-size:${seg.fontSize || 13}px;color:${seg.color || '#FFFFFF'};font-weight:${seg.bold ? '800' : '400'};font-style:${seg.italic ? 'italic' : 'normal'};`;
-          return `<span style="${styleStr}">${escapeHtml(seg.text)}</span>`;
+          const cleanText = String(seg.text || '')
+            .replace(/[🎉🔥💥⭐✨📢]/g, '')
+            .replace(/\s+/g, ' ');
+          const weightCls = seg.bold ? 'font-bold text-[#584236]' : 'font-normal text-[#6E5546]';
+          const italicCls = seg.italic ? 'italic' : '';
+          return `<span class="text-xs tracking-wide ${weightCls} ${italicCls}">${escapeHtml(cleanText)}</span>`;
         }).join('');
-        return `<span class="inline-flex items-center px-3 py-1 rounded-lg" style="background:${t.bgColor || 'transparent'}">${segHtml}</span>`;
+        return `<span class="inline-flex items-center">${segHtml}</span>`;
       };
 
-      const singlePass = tickers.map(buildItemHtml).join('<span class="opacity-60 mx-4">✦</span>');
-      track.innerHTML = singlePass + '<span class="opacity-60 mx-8">✦</span>' + singlePass;
+      const validItems = tickers.map(buildItemHtml).filter(html => html.replace(/<[^>]+>/g, '').trim().length > 0);
+      if (validItems.length === 0) return;
+      const singlePass = validItems.join(sepDot);
+      track.innerHTML = `<span class="inline-flex items-center">${singlePass}${sepDot}</span><span class="inline-flex items-center">${singlePass}${sepDot}</span>`;
     }
 
     // =========================================================================
@@ -823,9 +1019,8 @@
       const s = currentStudent;
       document.getElementById('stuNameDisplay').textContent = `${s.name} 同學`;
       document.getElementById('stuBatchBadge').textContent = s.batchName;
-      document.getElementById('stuExpireDisplay').textContent = s.expireDate ? `帳號有效期限至：${s.expireDate}` : '';
+      document.getElementById('stuExpireDisplay').textContent = s.expireDate ? `帳號有效期限至 ${s.expireDate}` : '';
 
-      // 溫柔燈號徽章＋單行提醒橫幅
       renderLightBanner();
 
       document.getElementById('kpiTotalAnswered').textContent = s.totalAnswered;
@@ -833,24 +1028,21 @@
       document.getElementById('kpiCompletion').textContent = `${s.completionRate}%`;
       document.getElementById('kpiWrongCount').textContent = (s.wrongIds || []).length;
 
-      // 1. 單週讀書進度
       renderScheduleList();
-
-      // 2. 自由刷題科目（隱藏未上架科目與題數）
       renderFreeSubjectCards();
 
-      // 3. 錯題本摘要
       const wrongCount = (s.wrongIds || []).length;
       document.getElementById('wrongSummaryBox').innerHTML = wrongCount > 0
-        ? `目前錯題本共有 <span class="font-black text-rose-600 text-base">${wrongCount}</span> 題待攻克。建議每天睡前花 5 分鐘清掉 10 題錯題，答對即自動移除！`
-        : `🎉 太強了！目前錯題本是空的，繼續保持！`;
+        ? `目前錯題本共有 <span class="font-num font-bold text-[#B86F5B] text-base">${wrongCount}</span> 題待複習。建議睡前留 5 分鐘慢慢清掉 10 題，答對後系統會自動移出喔。`
+        : `太棒了，目前錯題本是空的！繼續保持穩穩的節奏就好。`;
 
-      // 4. AI 額度提示（無上限或填「全部／無限」時直接隱藏）
+      // 無上限或填寫「全部／無限」時隱藏使用次數
       const rawLimit = s.aiLimit;
       const limitNum = Number(rawLimit);
       const hasNumericLimit = rawLimit !== '' && rawLimit !== null && rawLimit !== undefined && String(rawLimit).trim() !== '' && !Number.isNaN(limitNum) && limitNum > 0;
       const limitStr = hasNumericLimit ? `（已使用 ${s.aiUsed} / ${limitNum} 次）` : '';
       document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答數據，自動生成個人化讀書處方箋${limitStr}`;
+
       if (s.lastAiReport) {
         const box = document.getElementById('aiReportBox');
         box.textContent = s.lastAiReport;
@@ -859,13 +1051,12 @@
         document.getElementById('aiReportBox').classList.add('hidden');
       }
 
-      // 5. 第 1～10 週趨勢與各科戰力分布（A：科目切換＋雙欄格）
       renderWeeklyTrend();
       renderUnitStats();
     }
 
     // =========================================================================
-    // 學生端溫柔燈號橫幅（隱藏導師私密備註）
+    // 學生端溫柔燈號橫幅（搭配手繪小圖示，隱藏導師私密備註）
     // =========================================================================
     function renderLightBanner() {
       const s = currentStudent;
@@ -875,7 +1066,6 @@
       const hasSchedule = s.mode === '雙軌完整版' && Array.isArray(s.scheduleList) && s.scheduleList.length > 0;
       const hasWrong = Array.isArray(s.wrongIds) && s.wrongIds.length > 0;
 
-      // 新手黃燈保護：未滿 20 題且非導師手動指定時，避免剛上線就亮黃燈
       let state = 'white';
       if (rawLight.includes('🔴')) state = 'red';
       else if (rawLight.includes('🟡') && (isManual || totalAns >= 20)) state = 'yellow';
@@ -883,39 +1073,43 @@
 
       const configMap = {
         red: {
-          pill: '🔴 該熱身囉',
-          pillCls: 'bg-rose-50 text-rose-600 border border-rose-200',
-          bannerCls: 'bg-rose-50/80 border-rose-200 text-rose-900',
-          msg: '好久不見，手感有點冷掉啦！今天花 5 分鐘刷 10 題找回節奏 💪',
+          pill: '該熱身囉',
+          pillCls: 'bg-[#F8EAE5] text-[#8D4B40] border border-[#EBCBC4]',
+          bannerCls: 'bg-[#FAF0EC] border-[#EAD0C7] border-l-[#C4796B] text-[#6E3E36]',
+          doodle: DOODLES.hearts,
+          msg: '好久不見，手感有點冷掉啦。今天留 5 分鐘刷 10 題找回節奏吧',
           btnText: '去刷 10 題',
-          btnCls: 'bg-rose-500 hover:bg-rose-600 text-white',
+          btnCls: 'bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7]',
           btnTab: hasSchedule ? 'schedule' : 'free'
         },
         yellow: {
-          pill: '🟡 蓄力充電中',
-          pillCls: 'bg-amber-50 text-amber-700 border border-amber-200',
-          bannerCls: 'bg-amber-50/80 border-amber-200 text-amber-900',
-          msg: '近期單元挑戰性高，答錯其實是在幫你排雷！先清 5 題錯題穩紮穩打 ✨',
+          pill: '蓄力充電中',
+          pillCls: 'bg-[#FBEFE0] text-[#8C5E2E] border border-[#EED3B3]',
+          bannerCls: 'bg-[#FBF4EA] border-[#EEDBC3] border-l-[#DFAA73] text-[#734E29]',
+          doodle: DOODLES.sparkles,
+          msg: '近期章節較有挑戰，答錯其實是在幫你排雷。先清幾題錯題穩穩前進',
           btnText: hasWrong ? '去清錯題本' : '去練手感',
-          btnCls: 'bg-amber-500 hover:bg-amber-600 text-white',
+          btnCls: 'bg-[#C99156] hover:bg-[#B47F47] text-[#FFFCF7]',
           btnTab: hasWrong ? 'wrong' : 'free'
         },
         green: {
-          pill: '🟢 表現超棒',
-          pillCls: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-          bannerCls: 'bg-emerald-50/80 border-emerald-200 text-emerald-900',
-          msg: '你很棒，讀書節奏超穩定！請繼續保持這個手感，上榜越來越近 🎉',
+          pill: '表現超棒',
+          pillCls: 'bg-[#EEF2E2] text-[#5E693A] border border-[#D2D9B8]',
+          bannerCls: 'bg-[#F3F6EA] border-[#DCE3C6] border-l-[#94A267] text-[#4C562E]',
+          doodle: DOODLES.balloon,
+          msg: '節奏很穩，表現超棒的。繼續保持這個步調，離上榜越來越近了',
           btnText: '',
           btnCls: '',
           btnTab: ''
         },
         white: {
-          pill: '⚪ 穩定推進中',
-          pillCls: 'bg-sky-50 text-sky-700 border border-sky-200',
-          bannerCls: 'bg-sky-50/70 border-sky-200 text-sky-900',
-          msg: '按部就班就很讚！把今天的進度完成就離目標更近一步囉 👍',
+          pill: '穩定推進中',
+          pillCls: 'bg-[#EAF0F5] text-[#4A657A] border border-[#CEDBE6]',
+          bannerCls: 'bg-[#F2F6F9] border-[#D5E1EA] border-l-[#6F8CA3] text-[#405668]',
+          doodle: DOODLES.heartBubble,
+          msg: '慢慢來，比較快。按部就班把今天的進度完成就很棒囉',
           btnText: hasSchedule ? '看今日進度' : '去自由刷題',
-          btnCls: 'bg-sky-600 hover:bg-sky-700 text-white',
+          btnCls: 'bg-[#6F8CA3] hover:bg-[#5E7A90] text-[#FFFCF7]',
           btnTab: hasSchedule ? 'schedule' : 'free'
         }
       };
@@ -923,13 +1117,16 @@
       const cfg = configMap[state];
       const badge = document.getElementById('stuLightBadge');
       badge.textContent = cfg.pill;
-      badge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${cfg.pillCls}`;
+      badge.className = `text-[11px] font-medium px-2.5 py-0.5 rounded-full ${cfg.pillCls}`;
 
       const banner = document.getElementById('stuLightBanner');
-      banner.className = `rounded-2xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 ${cfg.bannerCls}`;
+      banner.className = `rounded-2xl border border-l-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 ${cfg.bannerCls}`;
       banner.innerHTML = `
-        <div class="text-xs sm:text-sm font-bold leading-snug">${escapeHtml(cfg.msg)}</div>
-        ${cfg.btnText ? `<button type="button" onclick="switchStudentTab('${cfg.btnTab}')" class="px-3.5 py-1.5 rounded-xl text-xs font-black shrink-0 shadow-xs transition ${cfg.btnCls}">${escapeHtml(cfg.btnText)}</button>` : ''}
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 shrink-0 inline-flex">${cfg.doodle}</span>
+          <span class="font-serif-tc text-xs sm:text-sm font-medium leading-relaxed">${escapeHtml(cfg.msg)}</span>
+        </div>
+        ${cfg.btnText ? `<button type="button" onclick="switchStudentTab('${cfg.btnTab}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${cfg.btnCls}">${escapeHtml(cfg.btnText)}</button>` : ''}
       `;
     }
 
@@ -944,10 +1141,10 @@
         const btn = document.getElementById(btnId);
         const panel = document.getElementById(panelId);
         if (key === tabName) {
-          btn.className = 'stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-rose-500 text-white shadow-xs';
+          btn.className = 'stu-tab-btn px-3.5 py-2.5 text-sm font-bold shrink-0 inline-flex items-center gap-1.5 border-b-2 border-[#B86F5B] text-[#584236] transition';
           panel.classList.remove('hidden');
         } else {
-          btn.className = 'stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-white text-slate-600 border border-slate-200';
+          btn.className = 'stu-tab-btn px-3.5 py-2.5 text-sm font-medium shrink-0 inline-flex items-center gap-1.5 border-b-2 border-transparent text-[#967D6C] hover:text-[#6E5546] transition';
           panel.classList.add('hidden');
         }
       });
@@ -1028,7 +1225,7 @@
       if (list.length === 0) {
         controls.classList.add('hidden');
         hintEl.classList.add('hidden');
-        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">班導師尚未排入本梯次的每日進度表，請先使用「自由刷題」練習！</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-sm text-[#967D6C]">班導師尚未排入本梯次的每日進度表，請先到「自由刷題」練習。</div>`;
         return;
       }
 
@@ -1037,7 +1234,6 @@
         selectedScheduleWeek = pickDefaultScheduleWeek(groups);
       }
 
-      // 填充週次下拉選單與箭頭狀態
       const sel = document.getElementById('scheduleWeekSelect');
       sel.innerHTML = groups.map(g => {
         const unlockedCnt = g.entries.filter(e => e.item.isUnlocked).length;
@@ -1055,7 +1251,6 @@
       document.getElementById('scheduleWeekProgressBadge').textContent = `本週 ${curDone}/${curGroup.entries.length}`;
       controls.classList.remove('hidden');
 
-      // 前面週次若還有未完成已解鎖進度，顯示一行淡黃提示
       const earlierPending = [];
       for (let i = 0; i < curIdx; i++) {
         const cnt = groups[i].entries.filter(e => e.item.isUnlocked && !e.item.isDone).length;
@@ -1065,8 +1260,8 @@
         const first = earlierPending[0];
         const totalPending = earlierPending.reduce((s, p) => s + p.cnt, 0);
         hintEl.innerHTML = `
-          <span>💡 前面的「<strong>${escapeHtml(first.key)}</strong>」等週次還有 <strong>${totalPending}</strong> 項進度未完成喔</span>
-          <button type="button" onclick="selectScheduleWeek('${escapeHtml(first.key)}')" class="font-black underline text-amber-900 hover:text-amber-700 shrink-0">切回去補寫</button>
+          <span>前面的「<strong>${escapeHtml(first.key)}</strong>」等週次還有 <strong>${totalPending}</strong> 項進度未完成喔</span>
+          <button type="button" onclick="selectScheduleWeek('${escapeHtml(first.key)}')" class="font-bold underline text-[#8C5E2E] hover:text-[#6E4820] shrink-0">切回去補寫</button>
         `;
         hintEl.classList.remove('hidden');
       } else {
@@ -1077,22 +1272,26 @@
         const qNum = item.qCount || (appManifest ? appManifest.dailyDefaultQ : 10);
         let actionHtml = '';
         if (!item.isUnlocked) {
-          actionHtml = `<span class="text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 font-bold">🔒 ${item.date} 開放</span>`;
+          actionHtml = `<span class="text-xs px-3 py-1.5 rounded-full bg-[#F2EBE2] text-[#967D6C] font-medium inline-flex items-center gap-1">${DOODLES.lockSmall}<span>${escapeHtml(item.date)} 開放</span></span>`;
         } else if (item.isDone) {
           actionHtml = `
             <div class="flex items-center gap-2">
-              <span class="text-xs font-black text-emerald-600">✅ 已完成</span>
-              <button onclick="startScheduleQuiz(${origIdx})" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold">再練一次</button>
+              <span class="text-xs font-medium text-[#5E693A]">✓ 已完成</span>
+              <button onclick="startScheduleQuiz(${origIdx})" class="text-xs px-3 py-1.5 rounded-full bg-[#EEF2E2] text-[#5E693A] hover:bg-[#E1E8CD] border border-[#D2D9B8] font-medium transition">再練一次</button>
             </div>`;
         } else {
-          actionHtml = `<button onclick="startScheduleQuiz(${origIdx})" class="text-xs px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black shadow-xs">開始練習 (${qNum}題)</button>`;
+          actionHtml = `<button onclick="startScheduleQuiz(${origIdx})" class="text-xs px-4 py-2 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-medium shadow-sm transition">開始練習（${qNum} 題）</button>`;
         }
 
+        const cardCls = item.isDone
+          ? 'bg-[#F5F8ED] border-[#DAE2C4]'
+          : (item.isUnlocked ? 'bg-[#FFFDF9] border-[#E6D8C9]' : 'bg-[#F5EFE7]/70 border-[#EAE0D4] opacity-75');
+
         return `
-          <div class="p-3.5 rounded-2xl border ${item.isDone ? 'bg-emerald-50/30 border-emerald-200' : (item.isUnlocked ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-100 opacity-70')} flex flex-wrap items-center justify-between gap-2">
+          <div class="p-4 rounded-2xl border ${cardCls} flex flex-wrap items-center justify-between gap-2.5">
             <div>
-              <div class="text-xs font-bold text-slate-500">${escapeHtml(item.date)} ${escapeHtml(item.weekday)}</div>
-              <div class="font-black text-slate-800 text-sm mt-0.5">${escapeHtml(item.fullTag)}</div>
+              <div class="text-[11px] font-num font-medium text-[#967D6C]">${escapeHtml(item.date)} · ${escapeHtml(item.weekday)}</div>
+              <div class="font-medium text-[#584236] text-sm mt-0.5 leading-snug">${escapeHtml(item.fullTag)}</div>
             </div>
             <div>${actionHtml}</div>
           </div>
@@ -1114,7 +1313,7 @@
       });
 
       if (visibleSubjects.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-slate-400">目前尚無已開放練習的科目。</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-[#967D6C]">目前尚無已開放練習的科目。</div>`;
         document.getElementById('freeConfigBox').classList.add('hidden');
         return;
       }
@@ -1128,9 +1327,9 @@
         const isSelected = selectedFreeSubject === s.name;
         return `
           <button type="button" onclick="selectFreeSubject('${escapeHtml(s.name)}')"
-            class="px-4 py-3.5 rounded-2xl border text-left transition flex items-center gap-2.5 ${isSelected ? 'ring-2 ring-rose-500 border-rose-500 bg-rose-50/40' : 'bg-white border-slate-200 hover:border-rose-300 hover:bg-rose-50/20'}">
-            <span class="w-3 h-3 rounded-full shrink-0" style="background:${s.color}"></span>
-            <span class="font-black text-sm text-slate-800 truncate">${escapeHtml(s.name)}</span>
+            class="px-4 py-3.5 rounded-2xl border text-left transition flex items-center gap-2.5 ${isSelected ? 'border-[#B86F5B] bg-[#F8EAE5]/70 ring-1 ring-[#B86F5B]' : 'bg-[#FFFDF9] border-[#E6D8C9] hover:border-[#C58B76] hover:bg-[#FAF2E8]'}">
+            <span class="w-3 h-3 rounded-full shrink-0 border border-[#6E5546]/30" style="background:${s.color}"></span>
+            <span class="font-medium text-sm text-[#584236] truncate">${escapeHtml(s.name)}</span>
           </button>
         `;
       }).join('');
@@ -1147,8 +1346,8 @@
       const units = subjObj.units || [];
       const container = document.getElementById('unitCheckboxList');
       container.innerHTML = units.map(u => `
-        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-xs font-bold text-slate-700">
-          <input type="checkbox" name="unitChk" value="${escapeHtml(u)}" checked class="w-4 h-4 accent-rose-500 shrink-0" />
+        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E6D8C9] bg-[#FFFDF9] hover:bg-[#F7EFE6] cursor-pointer text-xs font-medium text-[#6E5546]">
+          <input type="checkbox" name="unitChk" value="${escapeHtml(u)}" checked class="w-4 h-4 accent-[#B86F5B] shrink-0" />
           <span class="truncate">${escapeHtml(u)}</span>
         </label>
       `).join('');
@@ -1161,7 +1360,7 @@
     }
 
     // =========================================================================
-    // 第 1～10 週學習趨勢（純 SVG 橫向折線＋題數短柱組合圖）
+    // 第 1～10 週學習趨勢（手繪柔色 SVG 橫向折線＋題數短柱）
     // =========================================================================
     function getNormalizedWeeklyStats() {
       let raw = currentStudent && currentStudent.weeklyStats ? currentStudent.weeklyStats : null;
@@ -1213,71 +1412,69 @@
         y: w.rate !== null ? plotBottom - (w.rate / 100) * plotH : plotBottom
       }));
 
-      // 頂部右上膠囊結論
       const lastActive = activeWeeks.length > 0 ? activeWeeks[activeWeeks.length - 1] : null;
       const prevValid = activeWeeks.length > 1 ? [...activeWeeks].slice(0, -1).reverse().find(w => w.t >= 10) : null;
 
       if (!lastActive) {
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500';
+        badge.className = 'text-xs font-medium px-3 py-1 rounded-full bg-[#F3E9DE] text-[#967D6C]';
         badge.textContent = '累積中';
       } else if (lastActive.t < 10) {
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        badge.className = 'text-xs font-medium font-num px-3 py-1 rounded-full bg-[#FBEFE0] text-[#8C5E2E] border border-[#EED3B3]';
         badge.textContent = `${lastActive.key} 暖身中（${lastActive.t} 題）`;
       } else if (prevValid) {
         const diff = lastActive.rate - prevValid.rate;
         if (diff >= 0) {
-          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          badge.className = 'text-xs font-medium font-num px-3 py-1 rounded-full bg-[#EEF2E2] text-[#5E693A] border border-[#D2D9B8]';
           badge.textContent = `${lastActive.key}：${lastActive.rate}% ↑${diff}%`;
         } else {
-          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+          badge.className = 'text-xs font-medium font-num px-3 py-1 rounded-full bg-[#FBEFE0] text-[#8C5E2E] border border-[#EED3B3]';
           badge.textContent = `${lastActive.key}：${lastActive.rate}% ↓${Math.abs(diff)}%`;
         }
       } else {
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200';
+        badge.className = 'text-xs font-medium font-num px-3 py-1 rounded-full bg-[#EAF0F5] text-[#4A657A] border border-[#CEDBE6]';
         badge.textContent = `${lastActive.key}：${lastActive.rate}%`;
       }
 
       if (!selectedTrendWeek && lastActive) selectedTrendWeek = lastActive.key;
 
-      // 繪製 SVG 格線、柱狀、折線與點位
       const gridLines = [0, 50, 100].map(pct => {
         const gy = plotBottom - (pct / 100) * plotH;
         return `
-          <line x1="${plotLeft - 6}" y1="${gy}" x2="${plotRight + 10}" y2="${gy}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="${pct === 0 ? '' : '4 4'}" />
-          <text x="${plotLeft - 12}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-size="10" font-weight="700">${pct}%</text>
+          <line x1="${plotLeft - 6}" y1="${gy}" x2="${plotRight + 10}" y2="${gy}" stroke="#E6D8C9" stroke-width="1" stroke-dasharray="${pct === 0 ? '' : '4 5'}" />
+          <text x="${plotLeft - 12}" y="${gy + 4}" text-anchor="end" fill="#9A8273" font-family="Quicksand, sans-serif" font-size="10" font-weight="600">${pct}%</text>
         `;
       }).join('');
 
       const barsSvg = ptCoords.map(p => p.t > 0 ? `
-        <rect x="${p.x - 12}" y="${plotBottom - p.barH}" width="24" height="${p.barH}" rx="5" fill="#BAE6FD" opacity="0.65" />
+        <rect x="${p.x - 11}" y="${plotBottom - p.barH}" width="22" height="${p.barH}" rx="6" fill="#C9D8E3" opacity="0.7" />
       ` : '').join('');
 
       const activeCoords = ptCoords.filter(p => p.t > 0);
       const polylineSvg = activeCoords.length >= 2
-        ? `<polyline points="${activeCoords.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`
+        ? `<polyline points="${activeCoords.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#B86F5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`
         : '';
 
       const dotsSvg = ptCoords.map(p => {
         const isSel = selectedTrendWeek === p.key;
         if (p.t === 0) {
-          return `<circle cx="${p.x}" cy="${plotBottom}" r="3.5" fill="#CBD5E1" />`;
+          return `<circle cx="${p.x}" cy="${plotBottom}" r="3.2" fill="#DCCDC0" />`;
         }
         const isWarmup = p.t < 10;
-        const r = isSel ? 6.5 : 5;
-        const strokeCol = isWarmup ? '#F59E0B' : '#FFFFFF';
-        const fillCol = isWarmup ? '#FFFFFF' : '#F43F5E';
-        const labelY = Math.max(14, p.y - 10);
+        const r = isSel ? 6 : 4.8;
+        const strokeCol = isWarmup ? '#D99D62' : '#FFFCF7';
+        const fillCol = isWarmup ? '#FFF8EE' : '#B86F5B';
+        const labelY = Math.max(15, p.y - 11);
         return `
-          ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="${isWarmup ? '#FEF3C7' : '#FFE4E6'}" opacity="0.85" />` : ''}
-          <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.2" />
-          <text x="${p.x}" y="${labelY}" text-anchor="middle" fill="${isWarmup ? '#B45309' : '#BE123C'}" font-size="10" font-weight="900">${p.rate}%</text>
+          ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="10.5" fill="${isWarmup ? '#FBEFE0' : '#F3DFD6'}" opacity="0.9" />` : ''}
+          <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2" />
+          <text x="${p.x}" y="${labelY}" text-anchor="middle" fill="${isWarmup ? '#8C5E2E' : '#8D4B40'}" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="700">${p.rate}%</text>
         `;
       }).join('');
 
       const xLabelsAndHits = ptCoords.map(p => {
         const isSel = selectedTrendWeek === p.key;
         return `
-          <text x="${p.x}" y="175" text-anchor="middle" fill="${isSel ? '#0F172A' : (p.t > 0 ? '#475569' : '#94A3B8')}" font-size="11" font-weight="${isSel ? '900' : '700'}">${p.key}</text>
+          <text x="${p.x}" y="175" text-anchor="middle" fill="${isSel ? '#584236' : (p.t > 0 ? '#6E5546' : '#B29C8E')}" font-family="Quicksand, sans-serif" font-size="11" font-weight="${isSel ? '700' : '600'}">${p.key}</text>
           <rect x="${p.x - 26}" y="8" width="52" height="176" fill="transparent" style="cursor:pointer"
                 onmouseenter="selectTrendWeek('${p.key}')" onclick="selectTrendWeek('${p.key}')" />
         `;
@@ -1293,15 +1490,14 @@
         </svg>
       `;
 
-      // 下方單行明細提示條
       if (activeWeeks.length === 0) {
-        tipBar.innerHTML = `尚未寫入週次紀錄。完成後端「<strong>週次戰力紀錄</strong>」串接後，每次交卷即自動累積 W1～W10 曲線（點選上方週次可看明細）。`;
+        tipBar.innerHTML = `尚未累積週次紀錄，完成第一次練習後便會自動長出曲線喔。`;
         return;
       }
 
       const selPt = weeks.find(w => w.key === selectedTrendWeek) || lastActive;
       if (selPt.t === 0) {
-        tipBar.innerHTML = `<span class="font-bold text-slate-700">${selPt.key}</span>｜尚未有作答紀錄，完成練習後自動補上該週點位。`;
+        tipBar.innerHTML = `<span class="font-num font-bold text-[#584236]">${selPt.key}</span> · 尚未有作答紀錄，完成練習後自動補上點位。`;
         return;
       }
 
@@ -1313,11 +1509,11 @@
       } else if (prevForSel) {
         const diff = selPt.rate - prevForSel.rate;
         compareText = diff >= 0
-          ? `｜<span class="text-emerald-700 font-bold">較 ${prevForSel.key} ↑${diff}%，持續穩步前進！</span>`
-          : `｜<span class="text-amber-700 font-bold">較 ${prevForSel.key} ↓${Math.abs(diff)}%（單元較進階，清完錯題會更穩）</span>`;
+          ? ` · <span class="text-[#5E693A] font-medium">較 ${prevForSel.key} ↑${diff}%，持續穩步前進</span>`
+          : ` · <span class="text-[#8C5E2E] font-medium">較 ${prevForSel.key} ↓${Math.abs(diff)}%（單元較進階，清完錯題會更穩）</span>`;
       }
 
-      tipBar.innerHTML = `<span class="font-black text-slate-800">${selPt.key}${selPt.subj ? `（${escapeHtml(selPt.subj)}）` : ''}</span>｜答對 <strong>${selPt.c}/${selPt.t}</strong> 題（<strong>${selPt.rate}%</strong>）${compareText}`;
+      tipBar.innerHTML = `<span class="font-bold text-[#584236]"><span class="font-num">${selPt.key}</span>${selPt.subj ? `（${escapeHtml(selPt.subj)}）` : ''}</span> · 答對 <span class="font-num font-bold">${selPt.c}/${selPt.t}</span> 題（<span class="font-num font-bold">${selPt.rate}%</span>）${compareText}`;
     }
 
     // =========================================================================
@@ -1335,11 +1531,11 @@
 
       if (entries.length === 0) {
         tabsEl.innerHTML = '';
-        container.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-3">尚無作答統計資料，完成第一次刷題後即會自動繪製戰力分佈！</div>`;
+        container.innerHTML = `<div class="col-span-full text-xs text-[#967D6C] py-3">尚無作答統計資料，完成第一次刷題後就會自動畫出紀錄。</div>`;
         return;
       }
 
-      const fallbackColors = ['#F43F5E', '#0EA5E9', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
+      const fallbackColors = ['#C4796B', '#6F8CA3', '#94A267', '#DFAA73', '#9B8AA6', '#C99AA0'];
       const manifestSubjs = (appManifest && Array.isArray(appManifest.subjects)) ? appManifest.subjects : [];
       const subjMap = {};
 
@@ -1369,37 +1565,35 @@
         selectedStatsSubject = subjectList[0].name;
       }
 
-      // 科目切換膠囊列
       tabsEl.innerHTML = subjectList.map(s => {
         const isSel = s.name === selectedStatsSubject;
         const sRate = s.totalT > 0 ? Math.round((s.totalC / s.totalT) * 100) : 0;
         const isWarmup = s.totalT < 3;
         const badgeText = isWarmup ? '暖身中' : `${sRate}%`;
 
-        let styleCls = 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50';
+        let styleCls = 'bg-[#FFFDF9] border-[#E6D8C9] text-[#6E5546] hover:bg-[#F5EDE3]';
         if (isSel) {
-          styleCls = 'bg-slate-800 border-slate-800 text-white shadow-xs';
+          styleCls = 'bg-[#584236] border-[#584236] text-[#FFFCF7]';
         } else if (isWarmup) {
-          styleCls = 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100';
+          styleCls = 'bg-[#F5EFE7] border-[#E6D8C9] text-[#967D6C]';
         } else if (sRate >= 80) {
-          styleCls = 'bg-emerald-50/70 border-emerald-200 text-emerald-800 hover:bg-emerald-50';
+          styleCls = 'bg-[#EEF2E2] border-[#D2D9B8] text-[#5E693A]';
         } else if (sRate >= 60) {
-          styleCls = 'bg-amber-50/70 border-amber-200 text-amber-800 hover:bg-amber-50';
+          styleCls = 'bg-[#FBEFE0] border-[#EED3B3] text-[#8C5E2E]';
         } else {
-          styleCls = 'bg-rose-50/70 border-rose-200 text-rose-800 hover:bg-rose-50';
+          styleCls = 'bg-[#F8EAE5] border-[#EBCBC4] text-[#8D4B40]';
         }
 
         return `
           <button type="button" onclick="selectStatsSubject('${escapeHtml(s.name)}')"
-            class="px-3.5 py-1.5 rounded-full border text-xs font-bold inline-flex items-center gap-1.5 transition ${styleCls}">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${isSel ? '#FFFFFF' : s.color}"></span>
+            class="px-3.5 py-1.5 rounded-full border text-xs font-medium inline-flex items-center gap-1.5 transition ${styleCls}">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${isSel ? '#F5E3B3' : s.color}"></span>
             <span>${escapeHtml(s.name)}</span>
-            <span class="${isSel ? 'opacity-90' : 'opacity-80'} font-black">${badgeText}</span>
+            <span class="font-num font-bold opacity-90">${badgeText}</span>
           </button>
         `;
       }).join('');
 
-      // 雙欄緊湊格：滿 3 題的弱點排前面，未滿 3 題暖身中排後面且標灰
       const activeUnits = subjMap[selectedStatsSubject].units.slice().sort((a, b) => {
         const aWarm = a.t < 3 ? 1 : 0;
         const bWarm = b.t < 3 ? 1 : 0;
@@ -1409,17 +1603,17 @@
 
       container.innerHTML = activeUnits.map(u => {
         const isWarmup = u.t < 3;
-        const barColor = isWarmup ? 'bg-slate-300' : (u.rate >= 80 ? 'bg-emerald-500' : (u.rate >= 60 ? 'bg-amber-400' : 'bg-rose-500'));
-        const cardBg = isWarmup ? 'bg-slate-50/80 border-slate-200/80' : 'bg-white border-slate-200';
-        const rightTextCls = isWarmup ? 'text-slate-400' : (u.rate >= 80 ? 'text-emerald-700' : (u.rate >= 60 ? 'text-amber-700' : 'text-rose-600'));
-        const rightLabel = isWarmup ? `${u.c}/${u.t} 題 · 暖身中` : `${u.c}/${u.t} 題（${u.rate}%）`;
+        const barColor = isWarmup ? 'bg-[#D7C8B9]' : (u.rate >= 80 ? 'bg-[#94A267]' : (u.rate >= 60 ? 'bg-[#DFAA73]' : 'bg-[#C4796B]'));
+        const cardBg = isWarmup ? 'bg-[#F6EFE6]/70 border-[#EAE0D4]' : 'bg-[#FFFDF9] border-[#E6D8C9]';
+        const rightTextCls = isWarmup ? 'text-[#967D6C]' : (u.rate >= 80 ? 'text-[#5E693A]' : (u.rate >= 60 ? 'text-[#8C5E2E]' : 'text-[#8D4B40]'));
+        const rightLabel = isWarmup ? `${u.c}/${u.t} · 暖身中` : `${u.c}/${u.t}（${u.rate}%）`;
         return `
           <div class="rounded-2xl border p-3 ${cardBg}">
-            <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1.5">
-              <span class="text-slate-700 truncate" title="${escapeHtml(u.fullKey)}">${escapeHtml(u.name)}</span>
-              <span class="shrink-0 ${rightTextCls}">${rightLabel}</span>
+            <div class="flex items-center justify-between gap-2 text-xs font-medium mb-2">
+              <span class="text-[#584236] truncate" title="${escapeHtml(u.fullKey)}">${escapeHtml(u.name)}</span>
+              <span class="font-num shrink-0 ${rightTextCls}">${rightLabel}</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-[#ECE0D4] rounded-full overflow-hidden">
               <div class="h-full ${barColor} rounded-full transition-all" style="width:${u.rate}%"></div>
             </div>
           </div>
@@ -1428,7 +1622,7 @@
     }
 
     async function triggerAiDiagnosis() {
-      const res = await callApi('runAiDiagnosis', { studentId: currentStudent.studentId }, 'Gemini AI 教練正在分析您的弱點章節...');
+      const res = await callApi('runAiDiagnosis', { studentId: currentStudent.studentId }, '伴讀教練正在整理您的弱點章節...');
       if (!res.ok) {
         alert(res.msg);
         return;
@@ -1473,7 +1667,7 @@
         count,
         wrongIds: currentStudent.wrongIds || [],
         onlyWrong
-      }, mode === 'mock' ? '正在組裝 50 題正式模擬考卷...' : '正在智慧配題中...');
+      }, mode === 'mock' ? '正在組裝 50 題模擬測驗卷...' : '正在智慧配題中...');
 
       if (!res.ok) { alert(res.msg); return; }
       launchQuizSession(res, '');
@@ -1488,7 +1682,7 @@
         subject: 'ALL',
         count: 20,
         wrongIds
-      }, '正在從錯題本抽取特訓試題...');
+      }, '正在從錯題本抽取練習試題...');
 
       if (!res.ok) { alert(res.msg); return; }
       launchQuizSession(res, '');
@@ -1510,7 +1704,7 @@
         timerInterval: null
       };
 
-      const modeMap = { schedule: '📅 每日讀書進度', free: '🎯 自由自主練習', wrong: '📕 錯題本特訓', mock: '⏱️ 正式模擬考' };
+      const modeMap = { schedule: '每日讀書進度', free: '自由自主練習', wrong: '錯題本重練', mock: '正式模擬考' };
       document.getElementById('quizModeBadge').textContent = modeMap[quizData.mode] || '自主練習';
 
       const timerEl = document.getElementById('mockTimerBadge');
@@ -1520,7 +1714,7 @@
         const updateTimerDisplay = () => {
           const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
           const s = String(remainingSec % 60).padStart(2, '0');
-          timerEl.textContent = `⏱️ ${m}:${s}`;
+          timerEl.textContent = `${m}:${s}`;
         };
         updateTimerDisplay();
         currentQuiz.timerInterval = setInterval(() => {
@@ -1528,7 +1722,7 @@
           updateTimerDisplay();
           if (remainingSec <= 0) {
             clearInterval(currentQuiz.timerInterval);
-            alert('⏰ 模擬考時間到，系統將自動為您收卷計分！');
+            alert('模擬考時間到，系統將自動為您收卷計分！');
             submitCurrentQuiz(true);
           }
         }, 1000);
@@ -1549,11 +1743,11 @@
 
       currentQuiz.questionStartTime = Date.now();
       document.getElementById('quizProgressLabel').textContent = `第 ${idx + 1} / ${total} 題`;
-      document.getElementById('qUnitTag').textContent = `${q.subj || currentQuiz.subject} － ${q.u}${q.s ? ` (${q.s})` : ''}`;
+      document.getElementById('qUnitTag').textContent = `${q.subj || currentQuiz.subject} · ${q.u}${q.s ? ` (${q.s})` : ''}`;
 
       const multiTag = document.getElementById('qMultiAnsTag');
       if (Array.isArray(q.a) && q.a.length > 1) {
-        multiTag.textContent = q.a.length === 4 ? '🎁 公告送分題（任選皆給分）' : `✨ 試題疑義均給分（選 ${q.a.join(' 或 ')} 皆對）`;
+        multiTag.textContent = q.a.length === 4 ? '公告送分題（任選皆給分）' : `試題疑義均給分（選 ${q.a.join(' 或 ')} 皆對）`;
         multiTag.classList.remove('hidden');
       } else {
         multiTag.classList.add('hidden');
@@ -1580,33 +1774,33 @@
         const isChosen = ansRecord && ansRecord.chosen === letter;
         const isCorrectOpt = (q.a || []).includes(letter);
 
-        let cardStyle = 'border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/30';
-        let badgeStyle = 'bg-slate-100 text-slate-700';
+        let cardStyle = 'border-[#E6D8C9] bg-[#FFFDF9] hover:border-[#C58B76] hover:bg-[#FAF2E8]';
+        let badgeStyle = 'bg-[#F3E9DE] text-[#6E5546]';
 
         if (ansRecord) {
           if (isMock) {
             if (isChosen) {
-              cardStyle = 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-300';
-              badgeStyle = 'bg-indigo-600 text-white';
+              cardStyle = 'border-[#6F8CA3] bg-[#EAF0F5] ring-1 ring-[#6F8CA3]';
+              badgeStyle = 'bg-[#6F8CA3] text-[#FFFCF7]';
             }
           } else {
             if (isCorrectOpt) {
-              cardStyle = 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200';
-              badgeStyle = 'bg-emerald-600 text-white';
+              cardStyle = 'border-[#94A267] bg-[#EEF2E2] ring-1 ring-[#94A267]';
+              badgeStyle = 'bg-[#7A894D] text-[#FFFCF7]';
             } else if (isChosen && !isCorrectOpt) {
-              cardStyle = 'border-rose-500 bg-rose-50 ring-2 ring-rose-200';
-              badgeStyle = 'bg-rose-600 text-white';
+              cardStyle = 'border-[#C4796B] bg-[#F8EAE5] ring-1 ring-[#C4796B]';
+              badgeStyle = 'bg-[#B86F5B] text-[#FFFCF7]';
             } else {
-              cardStyle = 'border-slate-200 bg-white opacity-60';
+              cardStyle = 'border-[#EAE0D4] bg-[#FFFDF9] opacity-60';
             }
           }
         }
 
         return `
           <button type="button" onclick="selectOption('${letter}')"
-            class="w-full p-4 rounded-2xl border-2 text-left transition flex items-start gap-3 ${cardStyle}">
-            <span class="w-7 h-7 rounded-lg font-black text-sm flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${letter}</span>
-            <div class="flex-1 text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${formatRichContent(optText)}</div>
+            class="w-full p-4 rounded-2xl border-[1.5px] text-left transition flex items-start gap-3 ${cardStyle}">
+            <span class="font-num w-7 h-7 rounded-full font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${letter}</span>
+            <div class="flex-1 text-sm sm:text-base text-[#3E3028] leading-relaxed">${formatRichContent(optText)}</div>
           </button>
         `;
       }).join('');
@@ -1616,15 +1810,15 @@
       if (ansRecord && !isMock) {
         const banner = document.getElementById('qAnswerBanner');
         if (ansRecord.isCorrect) {
-          banner.className = 'px-4 py-3 rounded-2xl font-black text-sm bg-emerald-100 text-emerald-800';
-          banner.textContent = `⭕ 答對了！正確答案：${(q.a || []).join('、')}`;
+          banner.className = 'px-4 py-3 rounded-2xl font-medium text-sm bg-[#EEF2E2] border border-[#D2D9B8] text-[#4C562E]';
+          banner.textContent = `✓ 答對了，正確答案：${(q.a || []).join('、')}`;
         } else {
-          banner.className = 'px-4 py-3 rounded-2xl font-black text-sm bg-rose-100 text-rose-800';
-          banner.textContent = `❌ 答錯囉！您的選擇：${ansRecord.chosen} ｜ 正確答案：${(q.a || []).join('、')}`;
+          banner.className = 'px-4 py-3 rounded-2xl font-medium text-sm bg-[#F8EAE5] border border-[#EBCBC4] text-[#7D3E33]';
+          banner.textContent = `答錯囉，您的選擇：${ansRecord.chosen} ｜ 正確答案：${(q.a || []).join('、')}`;
         }
         document.getElementById('qExplanationContent').innerHTML = q.e
           ? formatRichContent(q.e)
-          : '<span class="text-slate-400">本題暫無文字解析。</span>';
+          : '<span class="text-[#967D6C]">本題暫無文字解析。</span>';
         expBox.classList.remove('hidden');
       } else {
         expBox.classList.add('hidden');
@@ -1667,13 +1861,13 @@
       grid.innerHTML = currentQuiz.questions.map((_, i) => {
         const ans = currentQuiz.userAnswers[i];
         const isCur = i === currentQuiz.currentIndex;
-        let cls = 'bg-slate-100 text-slate-600';
+        let cls = 'bg-[#F3E9DE] text-[#6E5546]';
         if (ans) {
-          if (isMock) cls = 'bg-indigo-500 text-white';
-          else cls = ans.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+          if (isMock) cls = 'bg-[#6F8CA3] text-[#FFFCF7]';
+          else cls = ans.isCorrect ? 'bg-[#859557] text-[#FFFCF7]' : 'bg-[#B86F5B] text-[#FFFCF7]';
         }
-        if (isCur) cls += ' ring-2 ring-slate-800';
-        return `<button onclick="currentQuiz.currentIndex=${i};renderCurrentQuestion();" class="py-1.5 rounded-lg text-xs font-black ${cls}">${i + 1}</button>`;
+        if (isCur) cls += ' ring-2 ring-[#584236]';
+        return `<button onclick="currentQuiz.currentIndex=${i};renderCurrentQuestion();" class="font-num py-1.5 rounded-xl text-xs font-bold ${cls}">${i + 1}</button>`;
       }).join('');
     }
 
@@ -1763,16 +1957,16 @@
       document.getElementById('resultReviewList').innerHTML = currentQuiz.questions.map((q, i) => {
         const ans = currentQuiz.userAnswers[i] || { chosen: '未作答', isCorrect: false };
         return `
-          <div class="p-4 rounded-2xl border ${ans.isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/30'} space-y-2">
-            <div class="flex items-center justify-between text-xs font-black">
-              <span class="${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">第 ${i + 1} 題｜${ans.isCorrect ? '⭕ 答對' : '❌ 答錯'}（您的選答：${ans.chosen} ／ 正解：${(q.a || []).join('、')}）</span>
-              <span class="text-slate-400">${escapeHtml(q.u)}</span>
+          <div class="p-4 rounded-2xl border ${ans.isCorrect ? 'border-[#D2D9B8] bg-[#F5F8ED]' : 'border-[#EBCBC4] bg-[#FAF0EC]'} space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+              <span class="${ans.isCorrect ? 'text-[#5E693A]' : 'text-[#8D4B40]'}">第 ${i + 1} 題 · ${ans.isCorrect ? '✓ 答對' : '待複習'}（您的選答：${ans.chosen} ／ 正解：${(q.a || []).join('、')}）</span>
+              <span class="text-[#967D6C]">${escapeHtml(q.u)}</span>
             </div>
-            <div class="text-sm font-bold text-slate-800">${formatRichContent(q.q)}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600 pt-1">
-              ${(q.o || []).map((opt, oi) => `<div class="${(q.a || []).includes(letters[oi]) ? 'font-bold text-emerald-700' : ''}">(${letters[oi]}) ${formatRichContent(opt)}</div>`).join('')}
+            <div class="text-sm font-medium text-[#3E3028] leading-relaxed">${formatRichContent(q.q)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#6E5546] pt-1">
+              ${(q.o || []).map((opt, oi) => `<div class="${(q.a || []).includes(letters[oi]) ? 'font-bold text-[#5E693A]' : ''}">(${letters[oi]}) ${formatRichContent(opt)}</div>`).join('')}
             </div>
-            ${q.e ? `<div class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200 mt-2"><span class="font-bold text-slate-700">💡 解析：</span>${formatRichContent(q.e)}</div>` : ''}
+            ${q.e ? `<div class="text-xs text-[#584236] cream-note p-3 rounded-xl mt-2 leading-relaxed"><span class="font-bold">解析：</span>${formatRichContent(q.e)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -1855,6 +2049,12 @@
       ['students', 'import', 'errata', 'analytics'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById('tutorTab' + cap).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tutorBtn' + cap);
+        if (btn) {
+          btn.className = t === tab
+            ? 'tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#584236] text-[#FFFCF7] transition'
+            : 'tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0] transition';
+        }
       });
     }
 
@@ -1872,19 +2072,19 @@
 
       const tbody = document.getElementById('tutorStudentTbody');
       tbody.innerHTML = filtered.map(s => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-2 font-bold whitespace-nowrap">${escapeHtml(s.effectiveLight)}</td>
+        <tr class="hover:bg-[#FAF2E8]/60">
+          <td class="py-2.5 px-2 font-medium whitespace-nowrap">${escapeHtml(s.effectiveLight)}</td>
           <td class="py-2.5 px-2">
-            <div class="font-bold text-slate-800">${escapeHtml(s.name)}</div>
-            <div class="text-[11px] text-slate-400">${escapeHtml(s.studentId)}</div>
+            <div class="font-medium text-[#584236]">${escapeHtml(s.name)}</div>
+            <div class="text-[11px] font-num text-[#967D6C]">${escapeHtml(s.studentId)}</div>
           </td>
-          <td class="py-2.5 px-2 whitespace-nowrap">${escapeHtml(s.batchCode)}</td>
-          <td class="py-2.5 px-2 whitespace-nowrap text-slate-500">${escapeHtml(s.lastLogin)}</td>
-          <td class="py-2.5 px-2 whitespace-nowrap font-bold">${s.totalAnswered} 題 / <span class="${s.accuracy < 50 && s.totalAnswered >= 10 ? 'text-rose-600' : 'text-emerald-600'}">${s.accuracy}%</span></td>
-          <td class="py-2.5 px-2 whitespace-nowrap font-bold">${s.completionRate}%</td>
-          <td class="py-2.5 px-2 max-w-[180px] truncate text-slate-500" title="${escapeHtml(s.careNote)}">${escapeHtml(s.careNote || '-')}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap text-[#6E5546]">${escapeHtml(s.batchCode)}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap font-num text-[#967D6C]">${escapeHtml(s.lastLogin)}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap font-num font-bold">${s.totalAnswered} 題 / <span class="${s.accuracy < 50 && s.totalAnswered >= 10 ? 'text-[#B86F5B]' : 'text-[#6E7C43]'}">${s.accuracy}%</span></td>
+          <td class="py-2.5 px-2 whitespace-nowrap font-num font-bold text-[#4A657A]">${s.completionRate}%</td>
+          <td class="py-2.5 px-2 max-w-[180px] truncate text-[#967D6C]" title="${escapeHtml(s.careNote)}">${escapeHtml(s.careNote || '-')}</td>
           <td class="py-2.5 px-2 whitespace-nowrap">
-            <button onclick="openCareModal('${escapeHtml(s.studentId)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold hover:bg-slate-700">關懷</button>
+            <button onclick="openCareModal('${escapeHtml(s.studentId)}')" class="px-3 py-1 rounded-full bg-[#584236] text-[#FFFCF7] text-[11px] font-medium hover:bg-[#47342A]">關懷</button>
           </td>
         </tr>
       `).join('');
@@ -1928,16 +2128,16 @@
       const list = (tutorData && tutorData.errataList) ? tutorData.errataList : [];
       const container = document.getElementById('tutorErrataList');
       if (list.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400 py-4">目前沒有學生回報勘誤。</div>`;
+        container.innerHTML = `<div class="text-xs text-[#967D6C] py-4">目前沒有學生回報勘誤。</div>`;
         return;
       }
       container.innerHTML = list.map(e => `
-        <div class="p-3.5 rounded-2xl border border-slate-200 bg-white text-xs space-y-1">
-          <div class="flex justify-between font-bold">
-            <span class="text-rose-600">[${escapeHtml(e.subject)}-${escapeHtml(e.unit)}] ${escapeHtml(e.qId)}（${escapeHtml(e.issueType)}）</span>
-            <span class="text-slate-400">${escapeHtml(e.time)}｜${escapeHtml(e.studentName)}</span>
+        <div class="p-3.5 rounded-2xl border border-[#E6D8C9] bg-[#FFFDF9] text-xs space-y-1">
+          <div class="flex flex-wrap justify-between gap-2 font-medium">
+            <span class="text-[#8D4B40]">[${escapeHtml(e.subject)}-${escapeHtml(e.unit)}] ${escapeHtml(e.qId)}（${escapeHtml(e.issueType)}）</span>
+            <span class="text-[#967D6C]">${escapeHtml(e.time)} · ${escapeHtml(e.studentName)}</span>
           </div>
-          <div class="text-slate-700">${escapeHtml(e.comment || '（未填寫文字說明）')}</div>
+          <div class="text-[#584236]">${escapeHtml(e.comment || '（未填寫文字說明）')}</div>
         </div>
       `).join('');
     }
@@ -1946,17 +2146,17 @@
       const list = (tutorData && tutorData.topWrongQuestions) ? tutorData.topWrongQuestions : [];
       const container = document.getElementById('tutorAnalyticsList');
       if (list.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400 py-4">累積作答人次達標後，每日凌晨 4 點會自動彙整高錯率題目排行。</div>`;
+        container.innerHTML = `<div class="text-xs text-[#967D6C] py-4">累積作答人次達標後，每日凌晨 4 點會自動彙整高錯率題目排行。</div>`;
         return;
       }
       container.innerHTML = list.map((q, i) => `
-        <div class="p-3.5 rounded-2xl border border-slate-200 bg-white text-xs space-y-1">
-          <div class="flex justify-between font-black">
-            <span class="text-slate-800">#${i + 1} [${escapeHtml(q.subject)}-${escapeHtml(q.unit)}] ${escapeHtml(q.qId)}</span>
-            <span class="text-rose-600">錯誤率 ${q.errRate}%（錯 ${q.wrong}/${q.total} 次）</span>
+        <div class="p-3.5 rounded-2xl border border-[#E6D8C9] bg-[#FFFDF9] text-xs space-y-1">
+          <div class="flex flex-wrap justify-between gap-2 font-bold">
+            <span class="text-[#584236]">#${i + 1} [${escapeHtml(q.subject)}-${escapeHtml(q.unit)}] ${escapeHtml(q.qId)}</span>
+            <span class="font-num text-[#B86F5B]">錯誤率 ${q.errRate}%（錯 ${q.wrong}/${q.total} 次）</span>
           </div>
-          <div class="text-slate-600">${escapeHtml(q.stemPreview)}</div>
-          <div class="text-slate-400">正解：${escapeHtml(q.ans)} ｜ 選項分佈：${escapeHtml(q.dist)}</div>
+          <div class="text-[#6E5546]">${escapeHtml(q.stemPreview)}</div>
+          <div class="text-[#967D6C]">正解：${escapeHtml(q.ans)} ｜ 選項分佈：${escapeHtml(q.dist)}</div>
         </div>
       `).join('');
     }
@@ -2016,7 +2216,7 @@
                      onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${fileId}&sz=w1600'"
                      onclick="openLightbox(this.src)"
                      alt="題庫圖片"
-                     class="my-2 max-h-64 rounded-xl border border-slate-200 shadow-xs cursor-zoom-in inline-block" />`;
+                     class="my-2 max-h-64 rounded-xl border border-[#DFCFC0] cursor-zoom-in inline-block" />`;
       });
     }
 
