@@ -828,8 +828,8 @@
         : `🎉 太強了！目前錯題本是空的，繼續保持！`;
 
       // 4. 渲染 AI 弱點與單元統計
-      const limitStr = (s.aiLimit !== '' && s.aiLimit !== null) ? `（已使用 ${s.aiUsed} / ${s.aiLimit} 次）` : `（已使用 ${s.aiUsed} 次）`;
-      document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答數據，自動生成個人化讀書處方箋 ${limitStr}`;
+     const limitStr = (s.aiLimit !== '' && s.aiLimit !== null && s.aiLimit !== undefined) ? `（已使用 ${s.aiUsed} / ${s.aiLimit} 次）` : '';
+document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答數據，自動生成個人化讀書處方箋${limitStr}`;
       if (s.lastAiReport) {
         const box = document.getElementById('aiReportBox');
         box.textContent = s.lastAiReport;
