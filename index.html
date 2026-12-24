@@ -222,7 +222,7 @@
         <form onsubmit="handleStudentLogin(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-[#6E5546] mb-1.5">學號 ／ 體驗手機號碼</label>
-            <input id="loginSid" type="text" required placeholder="例如：11602001 或 0912345678"
+            <input id="loginSid" type="text" required placeholder="placeholder="請輸入學號或體驗手機號碼"
               class="journal-input w-full px-4 py-3 rounded-2xl text-sm sm:text-base font-num" />
           </div>
           <div>
@@ -895,6 +895,9 @@
 
       document.title = appManifest.appTitle;
       document.getElementById('headerAppTitle').textContent = appManifest.appTitle;
+      if (appManifest.loginIdPlaceholder) {
+     document.getElementById('loginSid').placeholder = appManifest.loginIdPlaceholder;
+   }
 
       if (appManifest.popupOn && appManifest.popupMsg) {
         document.getElementById('popupContent').textContent = appManifest.popupMsg;
