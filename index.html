@@ -106,59 +106,45 @@
   <!-- 主內容容器 -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
 
-    <!-- ==================== 1. 登入與體驗申請首頁 ==================== -->
-    <section id="loginView" class="space-y-6">
-      <!-- 實績海報輪播區（若有設定） -->
-      <div id="posterBanner" class="hidden glass-card rounded-3xl overflow-hidden relative">
+    <!-- ==================== 1. 登入與體驗申請首頁（清爽單欄版） ==================== -->
+    <section id="loginView" class="space-y-6 py-2 sm:py-6">
+      <!-- 廣告／實績海報輪播區（若有設定） -->
+      <div id="posterBanner" class="hidden max-w-3xl mx-auto glass-card rounded-3xl overflow-hidden bg-white">
         <div id="posterTrack" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"></div>
       </div>
 
-      <div class="grid md:grid-cols-12 gap-6 items-start">
-        <!-- 左側：學員登入卡片 -->
-        <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold mb-3">
-            <span>🔥 台南三元專屬刷題系統</span>
-          </div>
-          <h2 class="text-2xl font-black text-slate-800 mb-1">學員登入</h2>
-          <p class="text-sm text-slate-500 mb-6">請輸入您的學號（體驗同學請填手機號碼）與身分證末 4 碼</p>
-
-          <form onsubmit="handleStudentLogin(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">學號 / 體驗手機號碼</label>
-              <input id="loginSid" type="text" required placeholder="例如：11602001 或 0912345678"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-base" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">身分證末 4 碼</label>
-              <input id="loginLast4" type="password" maxlength="4" required placeholder="請輸入 4 碼驗證碼"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-base tracking-widest" />
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-black text-base shadow-md transition">
-              立即登入開始刷題 🚀
-            </button>
-          </form>
-
-          <!-- 班外 3 日免費體驗入口 -->
-          <div id="trialEntryBox" class="hidden mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="text-xs text-slate-600">
-              <span class="font-bold text-emerald-600">還不是三元學員？</span> 立即開通 3 日免費題庫體驗！
-            </div>
-            <button onclick="document.getElementById('trialModal').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs border border-emerald-200 shrink-0">
-              ✨ 申請 3 日免費體驗
-            </button>
-          </div>
+      <!-- 置中學員登入卡片 -->
+      <div class="max-w-lg mx-auto glass-card rounded-3xl p-6 sm:p-8">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold mb-3">
+          <span>🔥 台南三元專屬刷題系統</span>
         </div>
+        <h2 class="text-2xl font-black text-slate-800 mb-1">學員登入</h2>
+        <p class="text-sm text-slate-500 mb-6">請輸入您的學號（體驗同學請填手機號碼）與身分證末 4 碼</p>
 
-        <!-- 右側：各科題庫上架狀態一覽 -->
-        <div class="md:col-span-5 glass-card rounded-3xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-black text-slate-800 text-base">📚 目前題庫開放進度</h3>
-            <span id="totalAvailableBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-600">載入中</span>
+        <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">學號 / 體驗手機號碼</label>
+            <input id="loginSid" type="text" required placeholder="例如：11602001 或 0912345678"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-base" />
           </div>
-          <div id="landingSubjectGrid" class="grid grid-cols-2 gap-2.5"></div>
-          <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
-            ※ 題庫持續由台南三元教研團隊校對上架中，支援單選題、臨床情境題組與高畫質圖表解析。
-          </p>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">身分證末 4 碼</label>
+            <input id="loginLast4" type="password" maxlength="4" required placeholder="請輸入 4 碼驗證碼"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-base tracking-widest" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-black text-base shadow-md transition">
+            立即登入開始刷題 🚀
+          </button>
+        </form>
+
+        <!-- 班外 3 日免費體驗入口 -->
+        <div id="trialEntryBox" class="hidden mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-600">
+            <span class="font-bold text-emerald-600">還不是三元學員？</span> 立即開通 3 日免費題庫體驗！
+          </div>
+          <button onclick="openTrialModal()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs border border-emerald-200 shrink-0">
+            ✨ 申請 3 日免費體驗
+          </button>
         </div>
       </div>
     </section>
@@ -341,7 +327,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 作答測驗畫面 ==================== -->
+    <!-- ==================== 3. 作答測驗畫面（自動隱藏頁尾跑馬燈） ==================== -->
     <section id="quizView" class="hidden space-y-4">
       <!-- 測驗頂部狀態條 -->
       <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 sticky top-16 z-20">
@@ -619,7 +605,7 @@
     </div>
   </div>
 
-  <!-- 頁尾捷報跑馬燈 -->
+  <!-- 頁尾捷報跑馬燈（進入刷題畫面時自動隱藏） -->
   <footer id="footerTickerBar" class="fixed bottom-0 inset-x-0 z-30 h-10 flex items-center overflow-hidden shadow-lg bg-rose-500 text-white">
     <div id="footerTickerTrack" class="ticker-track px-4 items-center gap-12">
       <span class="text-xs font-bold">🎉 歡迎使用台南三元護理師自主刷題系統！</span>
@@ -662,7 +648,11 @@
         console.error('API Error:', err);
         return { ok: false, msg: '網路連線異常，請確認網路狀態後再試一次。' };
       } finally {
-        if (loadingMsg) hideLoading();
+        if (loadingMsg) {
+          hideLoading();
+          // 等待畫面重繪，避免 alert 跳出時讀取圈圈仍停留在背後
+          await new Promise(r => setTimeout(r, 20));
+        }
       }
     }
 
@@ -679,19 +669,33 @@
       el.classList.remove('flex');
     }
 
+    function openTrialModal() {
+      const m = document.getElementById('trialModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
     function showView(viewId) {
       ['loginView', 'studentDashView', 'quizView', 'resultView', 'tutorLoginView', 'tutorDashView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(viewId).classList.remove('hidden');
+
+      // 進入刷題畫面時自動隱藏頁尾跑馬燈，其他頁面照常顯示
+      const tickerBar = document.getElementById('footerTickerBar');
+      const isQuiz = viewId === 'quizView';
+      if (tickerBar) tickerBar.classList.toggle('hidden', isQuiz);
+      document.body.classList.toggle('pb-14', !isQuiz);
+      document.body.classList.toggle('pb-6', isQuiz);
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /**
-     * 載入系統設定、公告、海報、頁尾捷報與科目清單
+     * 載入系統設定、公告、廣告海報與頁尾捷報
      */
     async function loadManifest() {
-      const res = await callApi('getInitialManifest', {}, '載入題庫設定中...');
+      const res = await callApi('getInitialManifest', {}, '載入系統設定中...');
       if (!res.ok || !res.manifest) return;
       appManifest = res.manifest;
 
@@ -706,15 +710,15 @@
         modal.classList.add('flex');
       }
 
-      // 實績海報輪播
+      // 廣告／實績海報輪播（白底圓角無黑邊）
       if (Array.isArray(appManifest.posters) && appManifest.posters.length > 0) {
         const banner = document.getElementById('posterBanner');
         const track = document.getElementById('posterTrack');
         track.innerHTML = appManifest.posters.map(id => `
-          <div class="w-full shrink-0 snap-center flex justify-center bg-slate-900">
+          <div class="w-full shrink-0 snap-center flex justify-center bg-white p-2 sm:p-3">
             <img src="https://lh3.googleusercontent.com/d/${id}"
                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${id}&sz=w1600'"
-                 class="max-h-56 sm:max-h-72 w-auto object-contain" alt="台南三元榜單實績" />
+                 class="max-h-72 sm:max-h-96 w-auto max-w-full rounded-2xl object-contain" alt="台南三元活動與榜單海報" />
           </div>
         `).join('');
         banner.classList.remove('hidden');
@@ -724,27 +728,6 @@
       if (appManifest.hasTrialBatch) {
         document.getElementById('trialEntryBox').classList.remove('hidden');
       }
-
-      // 渲染首頁科目進度卡片
-      const subjects = appManifest.subjects || [];
-      let totalQ = 0;
-      const grid = document.getElementById('landingSubjectGrid');
-      grid.innerHTML = subjects.map(s => {
-        const isLive = s.status === '上架';
-        if (isLive) totalQ += Number(s.activeCount) || 0;
-        return `
-          <div class="p-3 rounded-2xl border ${isLive ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-100 opacity-65'} flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-3 h-3 rounded-full shrink-0" style="background:${s.color}"></span>
-              <span class="font-bold text-sm text-slate-800 truncate">${escapeHtml(s.name)}</span>
-            </div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isLive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-200 text-slate-500'}">
-              ${isLive ? `${s.activeCount} 題` : '建置中'}
-            </span>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('totalAvailableBadge').textContent = `已上線 ${totalQ} 題`;
 
       // 渲染頁尾捷報跑馬燈（保留試算表設定的字級、顏色、粗體與背景色）
       renderFooterTickers(appManifest.footerTickers || []);
@@ -835,7 +818,7 @@
       // 1. 渲染讀書進度列表
       renderScheduleList();
 
-      // 2. 渲染自由刷題科目卡片
+      // 2. 渲染自由刷題科目卡片（隱藏未上架科目與題數）
       renderFreeSubjectCards();
 
       // 3. 渲染錯題本摘要
@@ -918,21 +901,29 @@
       const allowed = currentStudent.allowedSubjects;
       const subjects = (appManifest && appManifest.subjects) ? appManifest.subjects : [];
 
-      grid.innerHTML = subjects.map(s => {
+      const visibleSubjects = subjects.filter(s => {
         const isPermitted = allowed === 'ALL' || (Array.isArray(allowed) && allowed.includes(s.name));
-        const isLive = s.status === '上架' && isPermitted;
-        const isSelected = selectedFreeSubject === s.name;
+        return s.status === '上架' && isPermitted;
+      });
 
+      if (visibleSubjects.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-slate-400">目前尚無已開放練習的科目。</div>`;
+        document.getElementById('freeConfigBox').classList.add('hidden');
+        return;
+      }
+
+      if (selectedFreeSubject && !visibleSubjects.some(s => s.name === selectedFreeSubject)) {
+        selectedFreeSubject = '';
+        document.getElementById('freeConfigBox').classList.add('hidden');
+      }
+
+      grid.innerHTML = visibleSubjects.map(s => {
+        const isSelected = selectedFreeSubject === s.name;
         return `
-          <button type="button" ${isLive ? `onclick="selectFreeSubject('${escapeHtml(s.name)}')"` : 'disabled'}
-            class="p-3.5 rounded-2xl border text-left transition ${isSelected ? 'ring-2 ring-rose-500 border-rose-500 bg-rose-50/40' : (isLive ? 'bg-white border-slate-200 hover:border-slate-300' : 'bg-slate-50 border-slate-100 opacity-50 cursor-not-allowed')}">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="w-3 h-3 rounded-full" style="background:${s.color}"></span>
-              <span class="font-black text-sm text-slate-800">${escapeHtml(s.name)}</span>
-            </div>
-            <div class="text-[11px] font-bold ${isLive ? 'text-slate-500' : 'text-slate-400'}">
-              ${!isPermitted ? '未開放此科' : (s.status === '上架' ? `共 ${s.activeCount} 題` : '建置中')}
-            </div>
+          <button type="button" onclick="selectFreeSubject('${escapeHtml(s.name)}')"
+            class="px-4 py-3.5 rounded-2xl border text-left transition flex items-center gap-2.5 ${isSelected ? 'ring-2 ring-rose-500 border-rose-500 bg-rose-50/40' : 'bg-white border-slate-200 hover:border-rose-300 hover:bg-rose-50/20'}">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background:${s.color}"></span>
+            <span class="font-black text-sm text-slate-800 truncate">${escapeHtml(s.name)}</span>
           </button>
         `;
       }).join('');
