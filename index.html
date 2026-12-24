@@ -94,7 +94,6 @@
         </div>
       </div>
 
-      <!-- 右上角狀態區 -->
       <div id="headerUserArea" class="flex items-center gap-2 shrink-0">
         <button onclick="showView('tutorLoginView')" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium">
           班導師後台
@@ -108,12 +107,10 @@
 
     <!-- ==================== 1. 登入與體驗申請首頁（清爽單欄版） ==================== -->
     <section id="loginView" class="space-y-6 py-2 sm:py-6">
-      <!-- 廣告／實績海報輪播區（若有設定） -->
       <div id="posterBanner" class="hidden max-w-3xl mx-auto glass-card rounded-3xl overflow-hidden bg-white">
         <div id="posterTrack" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"></div>
       </div>
 
-      <!-- 置中學員登入卡片 -->
       <div class="max-w-lg mx-auto glass-card rounded-3xl p-6 sm:p-8">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold mb-3">
           <span>🔥 台南三元專屬刷題系統</span>
@@ -137,7 +134,6 @@
           </button>
         </form>
 
-        <!-- 班外 3 日免費體驗入口 -->
         <div id="trialEntryBox" class="hidden mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="text-xs text-slate-600">
             <span class="font-bold text-emerald-600">還不是三元學員？</span> 立即開通 3 日免費題庫體驗！
@@ -179,10 +175,10 @@
     <!-- ==================== 2. 學生學習儀表板 ==================== -->
     <section id="studentDashView" class="hidden space-y-5">
       <!-- 學員戰力概況卡 -->
-      <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="stuNameDisplay" class="text-xl font-black text-slate-800">同學</span>
               <span id="stuBatchBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600"></span>
               <span id="stuLightBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700"></span>
@@ -194,8 +190,11 @@
           </button>
         </div>
 
+        <!-- 學生端同步燈號暖心提醒橫幅 -->
+        <div id="stuLightBanner" class="hidden rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2.5"></div>
+
         <!-- 4 大數據指標 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-slate-50 rounded-2xl p-3.5 text-center">
             <div class="text-xs text-slate-500 font-medium">累積刷題數</div>
             <div id="kpiTotalAnswered" class="text-2xl font-black text-slate-800 mt-1">0</div>
@@ -227,18 +226,34 @@
           📕 個人錯題本
         </button>
         <button id="tabBtnAi" onclick="switchStudentTab('ai')" class="stu-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm shrink-0 bg-white text-slate-600 border border-slate-200">
-          🤖 AI 弱點教練
+          📈 學習戰力分析
         </button>
       </div>
 
-      <!-- Tab A: 每日讀書進度 -->
+      <!-- Tab A: 每日讀書進度（單週下拉選單版） -->
       <div id="stuTabSchedule" class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="font-black text-slate-800 text-lg">📅 專屬讀書計畫進度表</h3>
             <p class="text-xs text-slate-500">依班別排程逐日解鎖，完成當日進度自動累計完成率</p>
           </div>
+          <!-- 單週切換器 -->
+          <div id="scheduleWeekControls" class="hidden flex items-center gap-1.5">
+            <button id="schedulePrevWeekBtn" type="button" onclick="changeScheduleWeekBy(-1)"
+              class="w-8 h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed font-black text-slate-600 flex items-center justify-center transition">
+              ‹
+            </button>
+            <select id="scheduleWeekSelect" onchange="selectScheduleWeek(this.value)"
+              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
+            </select>
+            <button id="scheduleNextWeekBtn" type="button" onclick="changeScheduleWeekBy(1)"
+              class="w-8 h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed font-black text-slate-600 flex items-center justify-center transition">
+              ›
+            </button>
+            <span id="scheduleWeekProgressBadge" class="hidden sm:inline-flex text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sky-50 text-sky-700 ml-1"></span>
+          </div>
         </div>
+        <div id="schedulePrevHint" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs text-amber-800 flex flex-wrap items-center justify-between gap-2"></div>
         <div id="scheduleListContainer" class="space-y-2.5"></div>
       </div>
 
@@ -251,7 +266,6 @@
 
         <div id="freeSubjectGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
-        <!-- 單元與題數設定區 -->
         <div id="freeConfigBox" class="hidden pt-4 border-t border-slate-200 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-bold text-slate-800 text-sm">
@@ -306,30 +320,54 @@
         <div id="wrongSummaryBox" class="bg-slate-50 rounded-2xl p-4 text-sm text-slate-600"></div>
       </div>
 
-      <!-- Tab D: Gemini AI 弱點診斷教練 -->
-      <div id="stuTabAi" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="font-black text-slate-800 text-lg">🤖 Gemini AI 弱點診斷教練</h3>
-            <p id="aiQuotaLabel" class="text-xs text-slate-500 mt-0.5">根據您的單元作答數據，自動生成個人化讀書處方箋</p>
+      <!-- Tab D: 學習戰力分析（1~10 週趨勢 + AI 教練 + 科目切換雙欄格） -->
+      <div id="stuTabAi" class="hidden space-y-4">
+        <!-- 1. 第 1～10 週學習趨勢（固定高度橫向圖） -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-black text-slate-800 text-base sm:text-lg">📈 第 1～10 週學習趨勢</h3>
+              <div class="flex items-center gap-3 text-[11px] text-slate-500 mt-0.5">
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block rounded"></span>正確率 (%)</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-sky-200 inline-block rounded-sm"></span>刷題數</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full border-2 border-amber-400 bg-white inline-block"></span>未滿 10 題暖身中</span>
+              </div>
+            </div>
+            <span id="weeklyTrendBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
           </div>
-          <button onclick="triggerAiDiagnosis()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-black text-sm shadow">
-            ✨ 產生最新弱點分析
-          </button>
+
+          <div id="weeklyTrendSvgWrap" class="w-full overflow-x-auto hide-scrollbar"></div>
+          <div id="weeklyTooltipBar" class="rounded-xl bg-slate-50 px-3.5 py-2 text-xs text-slate-600"></div>
         </div>
 
-        <div id="aiReportBox" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
+        <!-- 2. Gemini AI 弱點診斷教練（極簡 4 行） -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-black text-slate-800 text-base sm:text-lg">🤖 AI 弱點診斷教練</h3>
+              <p id="aiQuotaLabel" class="text-xs text-slate-500 mt-0.5">根據您的單元作答數據，自動生成個人化讀書處方箋</p>
+            </div>
+            <button onclick="triggerAiDiagnosis()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-black text-xs sm:text-sm shadow">
+              ✨ 產生最新弱點分析
+            </button>
+          </div>
+          <div id="aiReportBox" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
+        </div>
 
-        <div>
-          <h4 class="font-bold text-slate-700 text-sm mb-3">📊 各單元作答戰力分佈</h4>
-          <div id="unitStatsContainer" class="space-y-2.5"></div>
+        <!-- 3. 各科戰力與單元分布（A：科目按鈕切換＋雙欄緊湊格） -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-black text-slate-800 text-base sm:text-lg">🎯 各科戰力與單元分布</h3>
+            <span class="text-[11px] text-slate-400">未滿 3 題顯示為暖身中，滿 3 題優先排序弱點章節</span>
+          </div>
+          <div id="statsSubjectTabs" class="flex flex-wrap gap-2"></div>
+          <div id="unitStatsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 3. 作答測驗畫面（自動隱藏頁尾跑馬燈） ==================== -->
     <section id="quizView" class="hidden space-y-4">
-      <!-- 測驗頂部狀態條 -->
       <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 sticky top-16 z-20">
         <div class="flex items-center gap-2">
           <span id="quizModeBadge" class="text-xs font-black px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700">自主練習</span>
@@ -346,33 +384,25 @@
         </div>
       </div>
 
-      <!-- 題號快速跳轉面板 -->
       <div id="questionNavDrawer" class="hidden glass-card rounded-2xl p-4">
         <div class="text-xs font-bold text-slate-500 mb-2">點擊題號快速跳題：</div>
         <div id="questionNavGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
       </div>
 
-      <!-- 單題作答主卡片 -->
       <div id="questionCard" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
-        <!-- 題組共同情境參考框（若本題為 1-2 / 1-3 / 承上題時自動展開） -->
         <div id="groupContextBox" class="hidden bg-sky-50 border-l-4 border-sky-500 rounded-r-2xl p-4 space-y-2">
           <div class="text-xs font-black text-sky-700">📌 題組共同情境參考</div>
           <div id="groupContextBody" class="text-sm text-slate-700 leading-relaxed"></div>
         </div>
 
-        <!-- 單元標籤與均給分標示 -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="qUnitTag" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600"></span>
           <span id="qMultiAnsTag" class="hidden text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700"></span>
         </div>
 
-        <!-- 題幹內容 -->
         <div id="qStemContainer" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed space-y-2"></div>
-
-        <!-- 四個選項 -->
         <div id="qOptionsContainer" class="space-y-3 pt-1"></div>
 
-        <!-- 詳解區（練習模式選答後立即展開） -->
         <div id="qExplanationBox" class="hidden pt-4 border-t border-slate-200 space-y-3">
           <div id="qAnswerBanner" class="px-4 py-3 rounded-2xl font-black text-sm"></div>
           <div class="bg-slate-50 rounded-2xl p-4 space-y-2">
@@ -387,7 +417,6 @@
         </div>
       </div>
 
-      <!-- 底部上下題與交卷列 -->
       <div class="flex items-center justify-between gap-3 pt-1">
         <button id="prevQBtn" onclick="navigateQuestion(-1)" class="px-5 py-3 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-sm disabled:opacity-40">
           ← 上一題
@@ -427,7 +456,6 @@
         </div>
       </div>
 
-      <!-- 全卷逐題檢討列表 -->
       <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
         <h3 class="font-black text-slate-800 text-lg">📋 本次作答逐題檢討</h3>
         <div id="resultReviewList" class="space-y-4"></div>
@@ -467,7 +495,6 @@
         </div>
       </div>
 
-      <!-- 4 色燈號快篩統計卡 -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <button onclick="filterTutorStudents('🔴')" class="glass-card rounded-2xl p-4 text-left hover:ring-2 ring-rose-400 transition">
           <div class="text-xs font-bold text-rose-600">🔴 待提醒（久未上線）</div>
@@ -487,7 +514,6 @@
         </button>
       </div>
 
-      <!-- 後台功能分頁 -->
       <div class="flex gap-2 overflow-x-auto hide-scrollbar">
         <button onclick="switchTutorTab('students')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-slate-800 text-white">👥 學員關懷名單</button>
         <button onclick="switchTutorTab('import')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200">➕ 批次匯入學生</button>
@@ -495,7 +521,6 @@
         <button onclick="switchTutorTab('analytics')" class="tutor-tab-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border border-slate-200">📊 高錯率魔王題 Top 15</button>
       </div>
 
-      <!-- 後台 Tab 1: 學員名單 -->
       <div id="tutorTabStudents" class="glass-card rounded-3xl p-5 space-y-4">
         <div class="flex flex-wrap gap-2.5">
           <select id="tutorBatchFilter" onchange="renderTutorStudentTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
@@ -522,7 +547,6 @@
         </div>
       </div>
 
-      <!-- 後台 Tab 2: 批次匯入學生 -->
       <div id="tutorTabImport" class="hidden glass-card rounded-3xl p-6 space-y-4">
         <h3 class="font-black text-slate-800 text-base">➕ 批次新增／匯入學員帳號</h3>
         <div class="grid sm:grid-cols-2 gap-3">
@@ -540,13 +564,11 @@
         </button>
       </div>
 
-      <!-- 後台 Tab 3: 學生勘誤清單 -->
       <div id="tutorTabErrata" class="hidden glass-card rounded-3xl p-5 space-y-3">
         <h3 class="font-black text-slate-800 text-base">🚩 學生回報題目勘誤紀錄（最新 50 筆）</h3>
         <div id="tutorErrataList" class="space-y-2.5"></div>
       </div>
 
-      <!-- 後台 Tab 4: 教研魔王題排行 -->
       <div id="tutorTabAnalytics" class="hidden glass-card rounded-3xl p-5 space-y-3">
         <h3 class="font-black text-slate-800 text-base">📊 全班高錯誤率魔王題 Top 15（每日凌晨 4 點自動彙整）</h3>
         <div id="tutorAnalyticsList" class="space-y-2.5"></div>
@@ -613,26 +635,22 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 核心設定：已嵌入您的 Google Apps Script 後端 API 網址
-    // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbxmmBHKr_FBnktPgHdneHX_GCWMyoWJPmDDLrekdn_RkHiEMI4jdhr7tdTPg9fAxyt-/exec';
 
     let appManifest = null;
     let currentStudent = null;
     let selectedFreeSubject = '';
-    let currentQuiz = null; // { mode, subject, scheduleKey, questions, currentIndex, userAnswers, questionStartTime, quizStartTime, timerInterval }
+    let selectedScheduleWeek = '';
+    let selectedStatsSubject = '';
+    let selectedTrendWeek = '';
+    let currentQuiz = null;
     let tutorData = null;
     let tutorLightFilter = 'ALL';
 
-    // 初始化載入
     window.addEventListener('DOMContentLoaded', async () => {
       await loadManifest();
     });
 
-    /**
-     * 統一呼叫 GAS 後端 API（使用 text/plain 避開瀏覽器 CORS preflight 預檢請求）
-     */
     async function callApi(action, payload = {}, loadingMsg = '') {
       if (loadingMsg) showLoading(loadingMsg);
       try {
@@ -642,15 +660,13 @@
           body: JSON.stringify({ action, payload }),
           redirect: 'follow'
         });
-        const data = await resp.json();
-        return data;
+        return await resp.json();
       } catch (err) {
         console.error('API Error:', err);
         return { ok: false, msg: '網路連線異常，請確認網路狀態後再試一次。' };
       } finally {
         if (loadingMsg) {
           hideLoading();
-          // 等待畫面重繪，避免 alert 跳出時讀取圈圈仍停留在背後
           await new Promise(r => setTimeout(r, 20));
         }
       }
@@ -681,7 +697,6 @@
       });
       document.getElementById(viewId).classList.remove('hidden');
 
-      // 進入刷題畫面時自動隱藏頁尾跑馬燈，其他頁面照常顯示
       const tickerBar = document.getElementById('footerTickerBar');
       const isQuiz = viewId === 'quizView';
       if (tickerBar) tickerBar.classList.toggle('hidden', isQuiz);
@@ -691,9 +706,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /**
-     * 載入系統設定、公告、廣告海報與頁尾捷報
-     */
     async function loadManifest() {
       const res = await callApi('getInitialManifest', {}, '載入系統設定中...');
       if (!res.ok || !res.manifest) return;
@@ -702,7 +714,6 @@
       document.title = appManifest.appTitle;
       document.getElementById('headerAppTitle').textContent = appManifest.appTitle;
 
-      // 登入彈跳公告
       if (appManifest.popupOn && appManifest.popupMsg) {
         document.getElementById('popupContent').textContent = appManifest.popupMsg;
         const modal = document.getElementById('popupModal');
@@ -710,7 +721,6 @@
         modal.classList.add('flex');
       }
 
-      // 廣告／實績海報輪播（白底圓角無黑邊）
       if (Array.isArray(appManifest.posters) && appManifest.posters.length > 0) {
         const banner = document.getElementById('posterBanner');
         const track = document.getElementById('posterTrack');
@@ -724,12 +734,10 @@
         banner.classList.remove('hidden');
       }
 
-      // 體驗生入口開關
       if (appManifest.hasTrialBatch) {
         document.getElementById('trialEntryBox').classList.remove('hidden');
       }
 
-      // 渲染頁尾捷報跑馬燈（保留試算表設定的字級、顏色、粗體與背景色）
       renderFooterTickers(appManifest.footerTickers || []);
     }
 
@@ -764,6 +772,9 @@
         return;
       }
       currentStudent = res.student;
+      selectedScheduleWeek = '';
+      selectedStatsSubject = '';
+      selectedTrendWeek = '';
       enterStudentDashboard();
     }
 
@@ -779,11 +790,17 @@
       }
       document.getElementById('trialModal').classList.add('hidden');
       currentStudent = res.student;
+      selectedScheduleWeek = '';
+      selectedStatsSubject = '';
+      selectedTrendWeek = '';
       enterStudentDashboard();
     }
 
     function logoutStudent() {
       currentStudent = null;
+      selectedScheduleWeek = '';
+      selectedStatsSubject = '';
+      selectedTrendWeek = '';
       showView('loginView');
     }
 
@@ -791,7 +808,6 @@
       showView('studentDashView');
       refreshStudentDashUI();
 
-      // 依梯次功能模式決定預設分頁
       if (currentStudent.mode === '雙軌完整版') {
         document.getElementById('tabBtnSchedule').classList.remove('hidden');
         document.getElementById('kpiScheduleCard').classList.remove('hidden');
@@ -807,35 +823,114 @@
       const s = currentStudent;
       document.getElementById('stuNameDisplay').textContent = `${s.name} 同學`;
       document.getElementById('stuBatchBadge').textContent = s.batchName;
-      document.getElementById('stuLightBadge').textContent = s.light;
       document.getElementById('stuExpireDisplay').textContent = s.expireDate ? `帳號有效期限至：${s.expireDate}` : '';
+
+      // 溫柔燈號徽章＋單行提醒橫幅
+      renderLightBanner();
 
       document.getElementById('kpiTotalAnswered').textContent = s.totalAnswered;
       document.getElementById('kpiAccuracy').textContent = `${s.accuracy}%`;
       document.getElementById('kpiCompletion').textContent = `${s.completionRate}%`;
       document.getElementById('kpiWrongCount').textContent = (s.wrongIds || []).length;
 
-      // 1. 渲染讀書進度列表
+      // 1. 單週讀書進度
       renderScheduleList();
 
-      // 2. 渲染自由刷題科目卡片（隱藏未上架科目與題數）
+      // 2. 自由刷題科目（隱藏未上架科目與題數）
       renderFreeSubjectCards();
 
-      // 3. 渲染錯題本摘要
+      // 3. 錯題本摘要
       const wrongCount = (s.wrongIds || []).length;
       document.getElementById('wrongSummaryBox').innerHTML = wrongCount > 0
         ? `目前錯題本共有 <span class="font-black text-rose-600 text-base">${wrongCount}</span> 題待攻克。建議每天睡前花 5 分鐘清掉 10 題錯題，答對即自動移除！`
         : `🎉 太強了！目前錯題本是空的，繼續保持！`;
 
-      // 4. 渲染 AI 弱點與單元統計
-     const limitStr = (s.aiLimit !== '' && s.aiLimit !== null && s.aiLimit !== undefined) ? `（已使用 ${s.aiUsed} / ${s.aiLimit} 次）` : '';
-document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答數據，自動生成個人化讀書處方箋${limitStr}`;
+      // 4. AI 額度提示（無上限或填「全部／無限」時直接隱藏）
+      const rawLimit = s.aiLimit;
+      const limitNum = Number(rawLimit);
+      const hasNumericLimit = rawLimit !== '' && rawLimit !== null && rawLimit !== undefined && String(rawLimit).trim() !== '' && !Number.isNaN(limitNum) && limitNum > 0;
+      const limitStr = hasNumericLimit ? `（已使用 ${s.aiUsed} / ${limitNum} 次）` : '';
+      document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答數據，自動生成個人化讀書處方箋${limitStr}`;
       if (s.lastAiReport) {
         const box = document.getElementById('aiReportBox');
         box.textContent = s.lastAiReport;
         box.classList.remove('hidden');
+      } else {
+        document.getElementById('aiReportBox').classList.add('hidden');
       }
+
+      // 5. 第 1～10 週趨勢與各科戰力分布（A：科目切換＋雙欄格）
+      renderWeeklyTrend();
       renderUnitStats();
+    }
+
+    // =========================================================================
+    // 學生端溫柔燈號橫幅（隱藏導師私密備註）
+    // =========================================================================
+    function renderLightBanner() {
+      const s = currentStudent;
+      const rawLight = String(s.light || '⚪ 正常學習');
+      const isManual = Boolean(s.isManualLight);
+      const totalAns = Number(s.totalAnswered || 0);
+      const hasSchedule = s.mode === '雙軌完整版' && Array.isArray(s.scheduleList) && s.scheduleList.length > 0;
+      const hasWrong = Array.isArray(s.wrongIds) && s.wrongIds.length > 0;
+
+      // 新手黃燈保護：未滿 20 題且非導師手動指定時，避免剛上線就亮黃燈
+      let state = 'white';
+      if (rawLight.includes('🔴')) state = 'red';
+      else if (rawLight.includes('🟡') && (isManual || totalAns >= 20)) state = 'yellow';
+      else if (rawLight.includes('🟢')) state = 'green';
+
+      const configMap = {
+        red: {
+          pill: '🔴 該熱身囉',
+          pillCls: 'bg-rose-50 text-rose-600 border border-rose-200',
+          bannerCls: 'bg-rose-50/80 border-rose-200 text-rose-900',
+          msg: '好久不見，手感有點冷掉啦！今天花 5 分鐘刷 10 題找回節奏 💪',
+          btnText: '去刷 10 題',
+          btnCls: 'bg-rose-500 hover:bg-rose-600 text-white',
+          btnTab: hasSchedule ? 'schedule' : 'free'
+        },
+        yellow: {
+          pill: '🟡 蓄力充電中',
+          pillCls: 'bg-amber-50 text-amber-700 border border-amber-200',
+          bannerCls: 'bg-amber-50/80 border-amber-200 text-amber-900',
+          msg: '近期單元挑戰性高，答錯其實是在幫你排雷！先清 5 題錯題穩紮穩打 ✨',
+          btnText: hasWrong ? '去清錯題本' : '去練手感',
+          btnCls: 'bg-amber-500 hover:bg-amber-600 text-white',
+          btnTab: hasWrong ? 'wrong' : 'free'
+        },
+        green: {
+          pill: '🟢 表現超棒',
+          pillCls: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+          bannerCls: 'bg-emerald-50/80 border-emerald-200 text-emerald-900',
+          msg: '你很棒，讀書節奏超穩定！請繼續保持這個手感，上榜越來越近 🎉',
+          btnText: '',
+          btnCls: '',
+          btnTab: ''
+        },
+        white: {
+          pill: '⚪ 穩定推進中',
+          pillCls: 'bg-sky-50 text-sky-700 border border-sky-200',
+          bannerCls: 'bg-sky-50/70 border-sky-200 text-sky-900',
+          msg: '按部就班就很讚！把今天的進度完成就離目標更近一步囉 👍',
+          btnText: hasSchedule ? '看今日進度' : '去自由刷題',
+          btnCls: 'bg-sky-600 hover:bg-sky-700 text-white',
+          btnTab: hasSchedule ? 'schedule' : 'free'
+        }
+      };
+
+      const cfg = configMap[state];
+      const badge = document.getElementById('stuLightBadge');
+      badge.textContent = cfg.pill;
+      badge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${cfg.pillCls}`;
+
+      const banner = document.getElementById('stuLightBanner');
+      banner.className = `rounded-2xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 ${cfg.bannerCls}`;
+      banner.innerHTML = `
+        <div class="text-xs sm:text-sm font-bold leading-snug">${escapeHtml(cfg.msg)}</div>
+        ${cfg.btnText ? `<button type="button" onclick="switchStudentTab('${cfg.btnTab}')" class="px-3.5 py-1.5 rounded-xl text-xs font-black shrink-0 shadow-xs transition ${cfg.btnCls}">${escapeHtml(cfg.btnText)}</button>` : ''}
+      `;
     }
 
     function switchStudentTab(tabName) {
@@ -856,17 +951,129 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
           panel.classList.add('hidden');
         }
       });
+      if (tabName === 'ai' && currentStudent) {
+        renderWeeklyTrend();
+        renderUnitStats();
+      }
+    }
+
+    // =========================================================================
+    // 讀書計畫進度表（單週下拉選單＋左右箭頭）
+    // =========================================================================
+    function parseScheduleDateMs(dateStr) {
+      const s = String(dateStr || '').trim().replace(/-/g, '/');
+      if (!s) return NaN;
+      const parts = s.split('/').map(Number);
+      if (parts.length === 3 && !parts.some(Number.isNaN)) {
+        return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+      }
+      if (parts.length === 2 && !parts.some(Number.isNaN)) {
+        return new Date(new Date().getFullYear(), parts[0] - 1, parts[1]).getTime();
+      }
+      return NaN;
+    }
+
+    function groupScheduleByWeek(list) {
+      const groups = [];
+      const idxMap = {};
+      (list || []).forEach((item, origIdx) => {
+        const key = String(item.week || '').trim() || '其他進度';
+        if (idxMap[key] === undefined) {
+          idxMap[key] = groups.length;
+          groups.push({ key, entries: [] });
+        }
+        groups[idxMap[key]].entries.push({ item, origIdx });
+      });
+      return groups;
+    }
+
+    function pickDefaultScheduleWeek(groups) {
+      if (groups.length === 0) return '';
+      const now = new Date();
+      const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+      const todayGroup = groups.find(g => g.entries.some(e => parseScheduleDateMs(e.item.date) === todayMs));
+      if (todayGroup) return todayGroup.key;
+
+      const unfinishedGroup = groups.find(g => g.entries.some(e => e.item.isUnlocked && !e.item.isDone));
+      if (unfinishedGroup) return unfinishedGroup.key;
+
+      for (let i = groups.length - 1; i >= 0; i--) {
+        if (groups[i].entries.some(e => e.item.isUnlocked)) return groups[i].key;
+      }
+      return groups[0].key;
+    }
+
+    function selectScheduleWeek(weekKey) {
+      selectedScheduleWeek = weekKey;
+      renderScheduleList();
+    }
+
+    function changeScheduleWeekBy(delta) {
+      const groups = groupScheduleByWeek(currentStudent.scheduleList || []);
+      const curIdx = groups.findIndex(g => g.key === selectedScheduleWeek);
+      const nextIdx = curIdx + delta;
+      if (nextIdx >= 0 && nextIdx < groups.length) {
+        selectedScheduleWeek = groups[nextIdx].key;
+        renderScheduleList();
+      }
     }
 
     function renderScheduleList() {
       const container = document.getElementById('scheduleListContainer');
+      const controls = document.getElementById('scheduleWeekControls');
+      const hintEl = document.getElementById('schedulePrevHint');
       const list = currentStudent.scheduleList || [];
+
       if (list.length === 0) {
+        controls.classList.add('hidden');
+        hintEl.classList.add('hidden');
         container.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">班導師尚未排入本梯次的每日進度表，請先使用「自由刷題」練習！</div>`;
         return;
       }
 
-      container.innerHTML = list.map((item, idx) => {
+      const groups = groupScheduleByWeek(list);
+      if (!selectedScheduleWeek || !groups.some(g => g.key === selectedScheduleWeek)) {
+        selectedScheduleWeek = pickDefaultScheduleWeek(groups);
+      }
+
+      // 填充週次下拉選單與箭頭狀態
+      const sel = document.getElementById('scheduleWeekSelect');
+      sel.innerHTML = groups.map(g => {
+        const unlockedCnt = g.entries.filter(e => e.item.isUnlocked).length;
+        const doneCnt = g.entries.filter(e => e.item.isDone).length;
+        const label = unlockedCnt === 0 ? `${g.key}（未開放）` : `${g.key}（${doneCnt}/${g.entries.length}）`;
+        return `<option value="${escapeHtml(g.key)}" ${g.key === selectedScheduleWeek ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+      }).join('');
+
+      const curIdx = groups.findIndex(g => g.key === selectedScheduleWeek);
+      document.getElementById('schedulePrevWeekBtn').disabled = curIdx <= 0;
+      document.getElementById('scheduleNextWeekBtn').disabled = curIdx >= groups.length - 1;
+
+      const curGroup = groups[curIdx] || groups[0];
+      const curDone = curGroup.entries.filter(e => e.item.isDone).length;
+      document.getElementById('scheduleWeekProgressBadge').textContent = `本週 ${curDone}/${curGroup.entries.length}`;
+      controls.classList.remove('hidden');
+
+      // 前面週次若還有未完成已解鎖進度，顯示一行淡黃提示
+      const earlierPending = [];
+      for (let i = 0; i < curIdx; i++) {
+        const cnt = groups[i].entries.filter(e => e.item.isUnlocked && !e.item.isDone).length;
+        if (cnt > 0) earlierPending.push({ key: groups[i].key, cnt });
+      }
+      if (earlierPending.length > 0) {
+        const first = earlierPending[0];
+        const totalPending = earlierPending.reduce((s, p) => s + p.cnt, 0);
+        hintEl.innerHTML = `
+          <span>💡 前面的「<strong>${escapeHtml(first.key)}</strong>」等週次還有 <strong>${totalPending}</strong> 項進度未完成喔</span>
+          <button type="button" onclick="selectScheduleWeek('${escapeHtml(first.key)}')" class="font-black underline text-amber-900 hover:text-amber-700 shrink-0">切回去補寫</button>
+        `;
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      container.innerHTML = curGroup.entries.map(({ item, origIdx }) => {
         const qNum = item.qCount || (appManifest ? appManifest.dailyDefaultQ : 10);
         let actionHtml = '';
         if (!item.isUnlocked) {
@@ -875,20 +1082,17 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
           actionHtml = `
             <div class="flex items-center gap-2">
               <span class="text-xs font-black text-emerald-600">✅ 已完成</span>
-              <button onclick="startScheduleQuiz(${idx})" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold">再練一次</button>
+              <button onclick="startScheduleQuiz(${origIdx})" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold">再練一次</button>
             </div>`;
         } else {
-          actionHtml = `<button onclick="startScheduleQuiz(${idx})" class="text-xs px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black shadow-xs">開始練習 (${qNum}題)</button>`;
+          actionHtml = `<button onclick="startScheduleQuiz(${origIdx})" class="text-xs px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black shadow-xs">開始練習 (${qNum}題)</button>`;
         }
 
         return `
           <div class="p-3.5 rounded-2xl border ${item.isDone ? 'bg-emerald-50/30 border-emerald-200' : (item.isUnlocked ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-100 opacity-70')} flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="flex items-center gap-2">
-                ${item.week ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(item.week)}</span>` : ''}
-                <span class="text-xs font-bold text-slate-500">${escapeHtml(item.date)} ${escapeHtml(item.weekday)}</span>
-              </div>
-              <div class="font-black text-slate-800 text-sm mt-1">${escapeHtml(item.fullTag)}</div>
+              <div class="text-xs font-bold text-slate-500">${escapeHtml(item.date)} ${escapeHtml(item.weekday)}</div>
+              <div class="font-black text-slate-800 text-sm mt-0.5">${escapeHtml(item.fullTag)}</div>
             </div>
             <div>${actionHtml}</div>
           </div>
@@ -896,6 +1100,9 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       }).join('');
     }
 
+    // =========================================================================
+    // 自由刷題科目（隱藏未上架科目與總題數）
+    // =========================================================================
     function renderFreeSubjectCards() {
       const grid = document.getElementById('freeSubjectGrid');
       const allowed = currentStudent.allowedSubjects;
@@ -953,24 +1160,267 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       document.querySelectorAll('input[name="unitChk"]').forEach(chk => { chk.checked = checked; });
     }
 
-    function renderUnitStats() {
-      const container = document.getElementById('unitStatsContainer');
-      const entries = Object.entries(currentStudent.unitStats || {});
-      if (entries.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400">尚無作答統計資料，完成第一次刷題後即會自動繪製戰力長條圖！</div>`;
+    // =========================================================================
+    // 第 1～10 週學習趨勢（純 SVG 橫向折線＋題數短柱組合圖）
+    // =========================================================================
+    function getNormalizedWeeklyStats() {
+      let raw = currentStudent && currentStudent.weeklyStats ? currentStudent.weeklyStats : null;
+      if (typeof raw === 'string') {
+        try { raw = JSON.parse(raw); } catch (_) { raw = null; }
+      }
+      if (!raw || typeof raw !== 'object') raw = {};
+
+      const weeks = [];
+      for (let i = 1; i <= 10; i++) {
+        const key = 'W' + i;
+        const rec = raw[key];
+        const t = rec ? Number(rec.t || 0) : 0;
+        const c = rec ? Number(rec.c || 0) : 0;
+        const rate = t > 0 ? Math.round((c / t) * 100) : null;
+        const subj = rec && rec.subj ? String(rec.subj) : '';
+        weeks.push({ key, idx: i, c, t, rate, subj });
+      }
+      return weeks;
+    }
+
+    function selectTrendWeek(weekKey) {
+      selectedTrendWeek = weekKey;
+      renderWeeklyTrend();
+    }
+
+    function renderWeeklyTrend() {
+      const wrap = document.getElementById('weeklyTrendSvgWrap');
+      const badge = document.getElementById('weeklyTrendBadge');
+      const tipBar = document.getElementById('weeklyTooltipBar');
+      if (!wrap || !badge || !tipBar) return;
+
+      const weeks = getNormalizedWeeklyStats();
+      const activeWeeks = weeks.filter(w => w.t > 0);
+      const maxQ = Math.max(10, ...weeks.map(w => w.t));
+
+      const plotLeft = 40;
+      const plotRight = 576;
+      const plotTop = 30;
+      const plotBottom = 152;
+      const plotW = plotRight - plotLeft;
+      const plotH = plotBottom - plotTop;
+      const step = plotW / 9;
+
+      const ptCoords = weeks.map((w, i) => ({
+        ...w,
+        x: plotLeft + i * step,
+        barH: w.t > 0 ? Math.max(6, Math.round((w.t / maxQ) * plotH)) : 0,
+        y: w.rate !== null ? plotBottom - (w.rate / 100) * plotH : plotBottom
+      }));
+
+      // 頂部右上膠囊結論
+      const lastActive = activeWeeks.length > 0 ? activeWeeks[activeWeeks.length - 1] : null;
+      const prevValid = activeWeeks.length > 1 ? [...activeWeeks].slice(0, -1).reverse().find(w => w.t >= 10) : null;
+
+      if (!lastActive) {
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500';
+        badge.textContent = '累積中';
+      } else if (lastActive.t < 10) {
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        badge.textContent = `${lastActive.key} 暖身中（${lastActive.t} 題）`;
+      } else if (prevValid) {
+        const diff = lastActive.rate - prevValid.rate;
+        if (diff >= 0) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          badge.textContent = `${lastActive.key}：${lastActive.rate}% ↑${diff}%`;
+        } else {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+          badge.textContent = `${lastActive.key}：${lastActive.rate}% ↓${Math.abs(diff)}%`;
+        }
+      } else {
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200';
+        badge.textContent = `${lastActive.key}：${lastActive.rate}%`;
+      }
+
+      if (!selectedTrendWeek && lastActive) selectedTrendWeek = lastActive.key;
+
+      // 繪製 SVG 格線、柱狀、折線與點位
+      const gridLines = [0, 50, 100].map(pct => {
+        const gy = plotBottom - (pct / 100) * plotH;
+        return `
+          <line x1="${plotLeft - 6}" y1="${gy}" x2="${plotRight + 10}" y2="${gy}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="${pct === 0 ? '' : '4 4'}" />
+          <text x="${plotLeft - 12}" y="${gy + 4}" text-anchor="end" fill="#94A3B8" font-size="10" font-weight="700">${pct}%</text>
+        `;
+      }).join('');
+
+      const barsSvg = ptCoords.map(p => p.t > 0 ? `
+        <rect x="${p.x - 12}" y="${plotBottom - p.barH}" width="24" height="${p.barH}" rx="5" fill="#BAE6FD" opacity="0.65" />
+      ` : '').join('');
+
+      const activeCoords = ptCoords.filter(p => p.t > 0);
+      const polylineSvg = activeCoords.length >= 2
+        ? `<polyline points="${activeCoords.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`
+        : '';
+
+      const dotsSvg = ptCoords.map(p => {
+        const isSel = selectedTrendWeek === p.key;
+        if (p.t === 0) {
+          return `<circle cx="${p.x}" cy="${plotBottom}" r="3.5" fill="#CBD5E1" />`;
+        }
+        const isWarmup = p.t < 10;
+        const r = isSel ? 6.5 : 5;
+        const strokeCol = isWarmup ? '#F59E0B' : '#FFFFFF';
+        const fillCol = isWarmup ? '#FFFFFF' : '#F43F5E';
+        const labelY = Math.max(14, p.y - 10);
+        return `
+          ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="${isWarmup ? '#FEF3C7' : '#FFE4E6'}" opacity="0.85" />` : ''}
+          <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.2" />
+          <text x="${p.x}" y="${labelY}" text-anchor="middle" fill="${isWarmup ? '#B45309' : '#BE123C'}" font-size="10" font-weight="900">${p.rate}%</text>
+        `;
+      }).join('');
+
+      const xLabelsAndHits = ptCoords.map(p => {
+        const isSel = selectedTrendWeek === p.key;
+        return `
+          <text x="${p.x}" y="175" text-anchor="middle" fill="${isSel ? '#0F172A' : (p.t > 0 ? '#475569' : '#94A3B8')}" font-size="11" font-weight="${isSel ? '900' : '700'}">${p.key}</text>
+          <rect x="${p.x - 26}" y="8" width="52" height="176" fill="transparent" style="cursor:pointer"
+                onmouseenter="selectTrendWeek('${p.key}')" onclick="selectTrendWeek('${p.key}')" />
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 600 190" class="w-full min-w-[440px] h-[185px] select-none" role="img" aria-label="第1至10週學習趨勢圖">
+          ${gridLines}
+          ${barsSvg}
+          ${polylineSvg}
+          ${dotsSvg}
+          ${xLabelsAndHits}
+        </svg>
+      `;
+
+      // 下方單行明細提示條
+      if (activeWeeks.length === 0) {
+        tipBar.innerHTML = `尚未寫入週次紀錄。完成後端「<strong>週次戰力紀錄</strong>」串接後，每次交卷即自動累積 W1～W10 曲線（點選上方週次可看明細）。`;
         return;
       }
-      container.innerHTML = entries.map(([uName, st]) => {
-        const rate = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
-        const barColor = rate >= 80 ? 'bg-emerald-500' : (rate >= 60 ? 'bg-amber-400' : 'bg-rose-500');
+
+      const selPt = weeks.find(w => w.key === selectedTrendWeek) || lastActive;
+      if (selPt.t === 0) {
+        tipBar.innerHTML = `<span class="font-bold text-slate-700">${selPt.key}</span>｜尚未有作答紀錄，完成練習後自動補上該週點位。`;
+        return;
+      }
+
+      const selActiveIdx = activeWeeks.findIndex(w => w.key === selPt.key);
+      const prevForSel = selActiveIdx > 0 ? [...activeWeeks].slice(0, selActiveIdx).reverse().find(w => w.t >= 10) : null;
+      let compareText = '';
+      if (selPt.t < 10) {
+        compareText = '（未滿 10 題暖身中，暫不列入進退步比較）';
+      } else if (prevForSel) {
+        const diff = selPt.rate - prevForSel.rate;
+        compareText = diff >= 0
+          ? `｜<span class="text-emerald-700 font-bold">較 ${prevForSel.key} ↑${diff}%，持續穩步前進！</span>`
+          : `｜<span class="text-amber-700 font-bold">較 ${prevForSel.key} ↓${Math.abs(diff)}%（單元較進階，清完錯題會更穩）</span>`;
+      }
+
+      tipBar.innerHTML = `<span class="font-black text-slate-800">${selPt.key}${selPt.subj ? `（${escapeHtml(selPt.subj)}）` : ''}</span>｜答對 <strong>${selPt.c}/${selPt.t}</strong> 題（<strong>${selPt.rate}%</strong>）${compareText}`;
+    }
+
+    // =========================================================================
+    // 各科戰力與單元分布（A：科目按鈕切換＋雙欄緊湊格）
+    // =========================================================================
+    function selectStatsSubject(subjName) {
+      selectedStatsSubject = subjName;
+      renderUnitStats();
+    }
+
+    function renderUnitStats() {
+      const tabsEl = document.getElementById('statsSubjectTabs');
+      const container = document.getElementById('unitStatsContainer');
+      const entries = Object.entries(currentStudent.unitStats || {});
+
+      if (entries.length === 0) {
+        tabsEl.innerHTML = '';
+        container.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-3">尚無作答統計資料，完成第一次刷題後即會自動繪製戰力分佈！</div>`;
+        return;
+      }
+
+      const fallbackColors = ['#F43F5E', '#0EA5E9', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
+      const manifestSubjs = (appManifest && Array.isArray(appManifest.subjects)) ? appManifest.subjects : [];
+      const subjMap = {};
+
+      entries.forEach(([fullKey, st]) => {
+        const dashIdx = fullKey.indexOf('-');
+        const subj = dashIdx > -1 ? fullKey.slice(0, dashIdx).trim() : '其他';
+        const unitName = dashIdx > -1 ? fullKey.slice(dashIdx + 1).trim() : fullKey.trim();
+        const c = Number(st.c || 0);
+        const t = Number(st.t || 0);
+        if (!subjMap[subj]) {
+          const found = manifestSubjs.find(m => m.name === subj);
+          subjMap[subj] = {
+            name: subj,
+            color: (found && found.color) ? found.color : fallbackColors[Object.keys(subjMap).length % fallbackColors.length],
+            totalC: 0,
+            totalT: 0,
+            units: []
+          };
+        }
+        subjMap[subj].totalC += c;
+        subjMap[subj].totalT += t;
+        subjMap[subj].units.push({ name: unitName, fullKey, c, t, rate: t > 0 ? Math.round((c / t) * 100) : 0 });
+      });
+
+      const subjectList = Object.values(subjMap).sort((a, b) => b.totalT - a.totalT);
+      if (!selectedStatsSubject || !subjMap[selectedStatsSubject]) {
+        selectedStatsSubject = subjectList[0].name;
+      }
+
+      // 科目切換膠囊列
+      tabsEl.innerHTML = subjectList.map(s => {
+        const isSel = s.name === selectedStatsSubject;
+        const sRate = s.totalT > 0 ? Math.round((s.totalC / s.totalT) * 100) : 0;
+        const isWarmup = s.totalT < 3;
+        const badgeText = isWarmup ? '暖身中' : `${sRate}%`;
+
+        let styleCls = 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50';
+        if (isSel) {
+          styleCls = 'bg-slate-800 border-slate-800 text-white shadow-xs';
+        } else if (isWarmup) {
+          styleCls = 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100';
+        } else if (sRate >= 80) {
+          styleCls = 'bg-emerald-50/70 border-emerald-200 text-emerald-800 hover:bg-emerald-50';
+        } else if (sRate >= 60) {
+          styleCls = 'bg-amber-50/70 border-amber-200 text-amber-800 hover:bg-amber-50';
+        } else {
+          styleCls = 'bg-rose-50/70 border-rose-200 text-rose-800 hover:bg-rose-50';
+        }
+
         return `
-          <div class="bg-slate-50 p-3 rounded-2xl">
-            <div class="flex justify-between text-xs font-bold mb-1.5">
-              <span class="text-slate-700">${escapeHtml(uName)}</span>
-              <span class="text-slate-600">${st.c}/${st.t} 題（${rate}%）</span>
+          <button type="button" onclick="selectStatsSubject('${escapeHtml(s.name)}')"
+            class="px-3.5 py-1.5 rounded-full border text-xs font-bold inline-flex items-center gap-1.5 transition ${styleCls}">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${isSel ? '#FFFFFF' : s.color}"></span>
+            <span>${escapeHtml(s.name)}</span>
+            <span class="${isSel ? 'opacity-90' : 'opacity-80'} font-black">${badgeText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 雙欄緊湊格：滿 3 題的弱點排前面，未滿 3 題暖身中排後面且標灰
+      const activeUnits = subjMap[selectedStatsSubject].units.slice().sort((a, b) => {
+        const aWarm = a.t < 3 ? 1 : 0;
+        const bWarm = b.t < 3 ? 1 : 0;
+        if (aWarm !== bWarm) return aWarm - bWarm;
+        return a.rate - b.rate;
+      });
+
+      container.innerHTML = activeUnits.map(u => {
+        const isWarmup = u.t < 3;
+        const barColor = isWarmup ? 'bg-slate-300' : (u.rate >= 80 ? 'bg-emerald-500' : (u.rate >= 60 ? 'bg-amber-400' : 'bg-rose-500'));
+        const cardBg = isWarmup ? 'bg-slate-50/80 border-slate-200/80' : 'bg-white border-slate-200';
+        const rightTextCls = isWarmup ? 'text-slate-400' : (u.rate >= 80 ? 'text-emerald-700' : (u.rate >= 60 ? 'text-amber-700' : 'text-rose-600'));
+        const rightLabel = isWarmup ? `${u.c}/${u.t} 題 · 暖身中` : `${u.c}/${u.t} 題（${u.rate}%）`;
+        return `
+          <div class="rounded-2xl border p-3 ${cardBg}">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1.5">
+              <span class="text-slate-700 truncate" title="${escapeHtml(u.fullKey)}">${escapeHtml(u.name)}</span>
+              <span class="shrink-0 ${rightTextCls}">${rightLabel}</span>
             </div>
-            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full" style="width:${rate}%"></div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all" style="width:${u.rate}%"></div>
             </div>
           </div>
         `;
@@ -1054,7 +1504,7 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
         scheduleKey: scheduleKey || '',
         questions: qs,
         currentIndex: 0,
-        userAnswers: new Array(qs.length).fill(null), // { chosen, isCorrect, seconds }
+        userAnswers: new Array(qs.length).fill(null),
         questionStartTime: Date.now(),
         quizStartTime: Date.now(),
         timerInterval: null
@@ -1101,7 +1551,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       document.getElementById('quizProgressLabel').textContent = `第 ${idx + 1} / ${total} 題`;
       document.getElementById('qUnitTag').textContent = `${q.subj || currentQuiz.subject} － ${q.u}${q.s ? ` (${q.s})` : ''}`;
 
-      // 均給分 / 送分題提示
       const multiTag = document.getElementById('qMultiAnsTag');
       if (Array.isArray(q.a) && q.a.length > 1) {
         multiTag.textContent = q.a.length === 4 ? '🎁 公告送分題（任選皆給分）' : `✨ 試題疑義均給分（選 ${q.a.join(' 或 ')} 皆對）`;
@@ -1110,7 +1559,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
         multiTag.classList.add('hidden');
       }
 
-      // 題組共同情境參考（若本題與前面題目同題組，且本題並非題組首題）
       const ctxBox = document.getElementById('groupContextBox');
       if (q.g) {
         const firstGroupQ = currentQuiz.questions.find(item => item.g === q.g);
@@ -1124,10 +1572,8 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
         ctxBox.classList.add('hidden');
       }
 
-      // 題幹
       document.getElementById('qStemContainer').innerHTML = formatRichContent(q.q);
 
-      // 選項
       const letters = ['A', 'B', 'C', 'D'];
       const optsHtml = (q.o || []).map((optText, oIdx) => {
         const letter = letters[oIdx];
@@ -1144,7 +1590,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
               badgeStyle = 'bg-indigo-600 text-white';
             }
           } else {
-            // 練習模式即時顯示對錯顏色
             if (isCorrectOpt) {
               cardStyle = 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200';
               badgeStyle = 'bg-emerald-600 text-white';
@@ -1167,7 +1612,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       }).join('');
       document.getElementById('qOptionsContainer').innerHTML = optsHtml;
 
-      // 詳解區（非模擬考且已選答時顯示）
       const expBox = document.getElementById('qExplanationBox');
       if (ansRecord && !isMock) {
         const banner = document.getElementById('qAnswerBanner');
@@ -1186,7 +1630,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
         expBox.classList.add('hidden');
       }
 
-      // 導覽按鈕控制
       document.getElementById('prevQBtn').disabled = idx === 0;
       const isLast = idx === total - 1;
       document.getElementById('nextQBtn').classList.toggle('hidden', isLast);
@@ -1198,7 +1641,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
     function selectOption(letter) {
       const idx = currentQuiz.currentIndex;
       const q = currentQuiz.questions[idx];
-      // 練習模式一旦作答鎖定不可偷改答案；模擬考模式交卷前可自由更改選項
       if (currentQuiz.mode !== 'mock' && currentQuiz.userAnswers[idx]) return;
 
       const spentSec = Math.max(1, Math.round((Date.now() - currentQuiz.questionStartTime) / 1000));
@@ -1243,6 +1685,19 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       }
     }
 
+    function getCurrentWeekHintForQuiz() {
+      const list = (currentStudent && currentStudent.scheduleList) ? currentStudent.scheduleList : [];
+      if (currentQuiz && currentQuiz.scheduleKey) {
+        const matched = list.find(it => it.scheduleKey === currentQuiz.scheduleKey);
+        if (matched && matched.week) return matched.week;
+      }
+      if (list.length > 0) {
+        const groups = groupScheduleByWeek(list);
+        return pickDefaultScheduleWeek(groups);
+      }
+      return '';
+    }
+
     async function submitCurrentQuiz(forceAuto = false) {
       const unanswered = currentQuiz.userAnswers.filter(a => !a).length;
       if (!forceAuto && unanswered > 0) {
@@ -1265,11 +1720,13 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
         };
       });
 
+      const weekHint = getCurrentWeekHintForQuiz();
       const res = await callApi('submitQuizResults', {
         studentId: currentStudent.studentId,
         batchCode: currentStudent.batchCode,
         mode: currentQuiz.mode,
         scheduleKey: currentQuiz.scheduleKey,
+        weekHint,
         records
       }, '正在儲存作答成績與更新錯題本...');
 
@@ -1282,9 +1739,17 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
         if (res.summary.scheduleList && res.summary.scheduleList.length > 0) {
           currentStudent.scheduleList = res.summary.scheduleList;
         }
+        if (res.summary.weeklyStats) {
+          currentStudent.weeklyStats = res.summary.weeklyStats;
+        }
+        if (res.summary.light) {
+          currentStudent.light = res.summary.light;
+        }
+        if (res.summary.isManualLight !== undefined) {
+          currentStudent.isManualLight = res.summary.isManualLight;
+        }
       }
 
-      // 顯示成績總結畫面
       const totalQ = currentQuiz.questions.length;
       const score = Math.round((correctCount / totalQ) * 100);
       const totalSec = Math.round((Date.now() - currentQuiz.quizStartTime) / 1000);
@@ -1321,7 +1786,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       showView('studentDashView');
     }
 
-    // 勘誤回報
     function openErrataModal() {
       document.getElementById('errataCommentInput').value = '';
       const m = document.getElementById('errataModal');
@@ -1372,7 +1836,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       document.getElementById('tutorCountGreen').textContent = res.lightCounts.green;
       document.getElementById('tutorCountAll').textContent = (res.students || []).filter(s => s.status === '啟用').length;
 
-      // 填充梯次下拉選單
       const batchOptions = (res.batches || []).map(b => `<option value="${escapeHtml(b.code)}">${escapeHtml(b.code)}｜${escapeHtml(b.name)}</option>`).join('');
       document.getElementById('tutorBatchFilter').innerHTML = `<option value="ALL">全部梯次班別</option>` + batchOptions;
       document.getElementById('importBatchSelect').innerHTML = batchOptions;
@@ -1505,7 +1968,6 @@ document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答�
       if (rawText === null || rawText === undefined) return '';
       const str = String(rawText);
 
-      // 偵測並轉換 Markdown 表格區塊
       const lines = str.split(/\r?\n/);
       const outputBlocks = [];
       let tableBuffer = [];
